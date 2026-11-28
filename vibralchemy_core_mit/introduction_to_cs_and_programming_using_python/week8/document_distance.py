@@ -89,44 +89,52 @@ def calculate_similarity_score(freq_dict1, freq_dict2):
     Returns:
         float, a number between 0 and 1, inclusive
         representing how similar the words/texts are to each other
-
-        The difference in words/text frequencies = DIFF sums words
-        from these three scenarios:
-        * If an element occurs in dict1 and dict2 then
-          get the difference in frequencies
-        * If an element occurs only in dict1 then take the
-          frequency from dict1
-        * If an element occurs only in dict2 then take the
-          frequency from dict2
-         The total frequencies = ALL is calculated by summing
-         all frequencies in both dict1 and dict2.
-        Return 1-(DIFF/ALL) rounded to 2 decimal places
     """
-    pass
+    freq_diffs = 0
+    total_all = sum(freq_dict1.values()) + sum(freq_dict2.values())
+
+    for k, v in freq_dict1.items():
+        if k in freq_dict2:
+            freq_diffs += abs(v - freq_dict2[k])
+        else:
+            freq_diffs += v
+
+    for k, v in freq_dict2.items():
+        if k not in freq_dict1:
+            freq_diffs += v
+
+    result = round(1 - (freq_diffs / total_all), 2)
+    return result
+
+dict1 = get_frequencies(['hello', 'world', 'hello'])
+dict2 = get_frequencies(['hello', 'friends'])
+
+print(calculate_similarity_score(dict1, dict2))  
 
 
 ### Problem 4: Most Frequent Word(s) ###
 def get_most_frequent_words(freq_dict1, freq_dict2):
     """
-    The keys of dict1 and dict2 are all lowercase,
-    you will NOT need to worry about case sensitivity.
-
     Args:
         freq_dict1: frequency dictionary for one text
         freq_dict2: frequency dictionary for another text
     Returns:
         list of the most frequent word(s) in the input dictionaries
-
-    The most frequent word:
-        * is based on the combined word frequencies across both dictionaries.
-          If a word occurs in both dictionaries, consider the sum the
-          freqencies as the combined word frequency.
-        * need not be in both dictionaries, i.e it can be exclusively in
-          dict1, dict2, or shared by dict1 and dict2.
-    If multiple words are tied (i.e. share the same highest frequency),
-    return an alphabetically ordered list of all these words.
     """
-    pass
+    word_dict = freq_dict1.copy()
+    for k, v in freq_dict2.items():
+        word_dict[k] = word_dict.get(k, 0) + v
+
+    if not word_dict:
+        return []
+
+    words = []
+    highest = max(word_dict.values())
+    for k, v in word_dict.items():
+        if v == highest:
+            words.append(k)
+
+    return sorted(words)
 
 
 ### Problem 5: Finding TF-IDF ###
@@ -141,7 +149,16 @@ def get_tf(file_path):
         in the document) / (total number of words in the document)
     * Think about how we can use get_frequencies from earlier
     """
-    pass
+    text = load_file(file_path)
+    words = text_to_list(text)
+    frequencies = get_frequencies(words)
+    total_words = len(words)
+
+    tf_dict = {}
+    for word, count in frequencies.items():
+        tf_dict[word] = count / total_words
+
+    return tf_dict
 
 def get_idf(file_paths):
     """
@@ -155,7 +172,22 @@ def get_idf(file_paths):
     with math.log10()
 
     """
-    pass
+    total_docs = len(file_paths)
+    doc_counts = {}
+
+    for path in file_paths:
+        text = load_file(path)
+        words = text_to_list(text)
+        
+        for word in set(words):
+            doc_counts[word] = doc_counts.get(word, 0) + 1
+
+    idf_dict = {}
+    for word, count in doc_counts.items():
+        idf_dict[word] = math.log10(total_docs / count)
+
+    return idf_dict
+
 
 def get_tfidf(tf_file_path, idf_file_paths):
     """
@@ -170,7 +202,15 @@ def get_tfidf(tf_file_path, idf_file_paths):
 
         * TF-IDF(i) = TF(i) * IDF(i)
         """
-    pass
+    tf_dict = get_tf(tf_file_path)
+    idf_dict = get_idf(idf_file_paths)
+
+    tfidf_list = []
+    for word, tf_val in tf_dict.items():
+        tfidf_val = tf_val * idf_dict[word]
+        tfidf_list.append((word, tfidf_val))
+
+    return sorted(tfidf_list, key=lambda x: (x[1], x[0]))
 
 
 if __name__ == "__main__":
@@ -202,34 +242,34 @@ if __name__ == "__main__":
     print(freq2)      #  should print {'t': 2, 'h': 1, 'a': 1}
 
     ## Tests Problem 3: Similarity
-    # test_directory = "tests/student_tests/"
-    # hello_world, hello_friend = load_file(test_directory + 'hello_world.txt'), load_file(test_directory + 'hello_friends.txt')
-    # world, friend = text_to_list(hello_world), text_to_list(hello_friend)
-    # world_word_freq = get_frequencies(world)
-    # friend_word_freq = get_frequencies(friend)
-    # word1_freq = get_letter_frequencies('toes')
-    # word2_freq = get_letter_frequencies('that')
-    # word3_freq = get_frequencies('nah')
-    # word_similarity1 = calculate_similarity_score(word1_freq, word1_freq)
-    # word_similarity2 = calculate_similarity_score(word1_freq, word2_freq)
-    # word_similarity3 = calculate_similarity_score(word1_freq, word3_freq)
-    # word_similarity4 = calculate_similarity_score(world_word_freq, friend_word_freq)
-    # print(word_similarity1)       # should print 1.0
-    # print(word_similarity2)       # should print 0.25
-    # print(word_similarity3)       # should print 0.0
-    # print(word_similarity4)       # should print 0.4
+    test_directory = "tests/student_tests/"
+    hello_world, hello_friend = load_file(test_directory + 'hello_world.txt'), load_file(test_directory + 'hello_friends.txt')
+    world, friend = text_to_list(hello_world), text_to_list(hello_friend)
+    world_word_freq = get_frequencies(world)
+    friend_word_freq = get_frequencies(friend)
+    word1_freq = get_letter_frequencies('toes')
+    word2_freq = get_letter_frequencies('that')
+    word3_freq = get_frequencies('nah')
+    word_similarity1 = calculate_similarity_score(word1_freq, word1_freq)
+    word_similarity2 = calculate_similarity_score(word1_freq, word2_freq)
+    word_similarity3 = calculate_similarity_score(word1_freq, word3_freq)
+    word_similarity4 = calculate_similarity_score(world_word_freq, friend_word_freq)
+    print(word_similarity1)       # should print 1.0
+    print(word_similarity2)       # should print 0.25
+    print(word_similarity3)       # should print 0.0
+    print(word_similarity4)       # should print 0.4
 
     ## Tests Problem 4: Most Frequent Word(s)
-    # freq_dict1, freq_dict2 = {"hello": 5, "world": 1}, {"hello": 1, "world": 5}
-    # most_frequent = get_most_frequent_words(freq_dict1, freq_dict2)
-    # print(most_frequent)      # should print ["hello", "world"]
+    freq_dict1, freq_dict2 = {"hello": 5, "world": 1}, {"hello": 1, "world": 5}
+    most_frequent = get_most_frequent_words(freq_dict1, freq_dict2)
+    print(most_frequent)      # should print ["hello", "world"]
 
     ## Tests Problem 5: Find TF-IDF
-    # tf_text_file = 'tests/student_tests/hello_world.txt'
-    # idf_text_files = ['tests/student_tests/hello_world.txt', 'tests/student_tests/hello_friends.txt']
-    # tf = get_tf(tf_text_file)
-    # idf = get_idf(idf_text_files)
-    # tf_idf = get_tfidf(tf_text_file, idf_text_files)
-    # print(tf)     # should print {'hello': 0.6666666666666666, 'world': 0.3333333333333333}
-    # print(idf)    # should print {'hello': 0.0, 'world': 0.3010299956639812, 'friends': 0.3010299956639812}
-    # print(tf_idf) # should print [('hello', 0.0), ('world', 0.10034333188799373)]
+    tf_text_file = 'tests/student_tests/hello_world.txt'
+    idf_text_files = ['tests/student_tests/hello_world.txt', 'tests/student_tests/hello_friends.txt']
+    tf = get_tf(tf_text_file)
+    idf = get_idf(idf_text_files)
+    tf_idf = get_tfidf(tf_text_file, idf_text_files)
+    print(tf)     # should print {'hello': 0.6666666666666666, 'world': 0.3333333333333333}
+    print(idf)    # should print {'hello': 0.0, 'world': 0.3010299956639812, 'friends': 0.3010299956639812}
+    print(tf_idf) # should print [('hello', 0.0), ('world', 0.10034333188799373)]
