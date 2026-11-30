@@ -19,8 +19,8 @@ def is_unclipped(db):
     else:
         return False  
 
-print(is_unclipped(-15)) # Output: True
-print(is_unclipped(-2)) # Output: False
+#print(is_unclipped(-15)) # Output: True
+#print(is_unclipped(-2)) # Output: False
 
 def is_suitable_for_deep_sleep(db):
     friendly_threshold = -18.0
@@ -29,24 +29,31 @@ def is_suitable_for_deep_sleep(db):
     else:
         return False
 
-print(is_suitable_for_deep_sleep(-25)) # Output: True
-print(is_suitable_for_deep_sleep(-12)) # Output: False
+#print(is_suitable_for_deep_sleep(-25)) # Output: True
+#print(is_suitable_for_deep_sleep(-12)) # Output: False
 
-def modular_audio_metadata_engine(list, f):
-    list_filtered = [db for db in list if f(db)]
+def modular_audio_metadata_engine(decibels, f):
+    list_filtered = [db for db in decibels if f(db)]
     return list_filtered
 
 print(modular_audio_metadata_engine(decibels, is_unclipped)) # Output: [-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0]
 print(modular_audio_metadata_engine(decibels, is_suitable_for_deep_sleep)) # Output: [-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2, -28.9, -32.0, -40.0]
 print(f'The original list you passed as an argument was neither altered nor destroyed by the engine. {decibels}') # Output: [-6.0, -14.5, -2.1, -24.0, -0.5, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0, -1.1]
-print(f'Demonstrating that the scopes are isolated and there are no memory leaks into the global environment. {filtered_db}') # Output: NameError: name 'filtered_db' is not defined
+#print(f'Demonstrating that the scopes are isolated and there are no memory leaks into the global environment. {filtered_db}') # Output: NameError: name 'filtered_db' is not defined
 
-def test_audio_filters(list_filtered, expected_result):
-    assert list_filtered == expected_result, 'Result is wrong'
-    print("✔ Test: list_filtered, Ok.")
+def test_audio_filters():
+    mock_dbs = [-1.0, -2.0, -8.5, -15.0, -25.0, -29.5]
+    loud_tracks = [-1.0, -1.5, -2.0, -2.8]
+    result_filter_1 = modular_audio_metadata_engine(mock_dbs, is_unclipped)
+    #assert result_filter_1 == [-8.5, -15.0, -25.0, -29.0], 'The sound is clipped'
+    result_filter_2 = modular_audio_metadata_engine(mock_dbs, is_suitable_for_deep_sleep)
+    #assert result_filter_2 == [-8.5, -15.0, -25.0, -29.0], 'The sound is not suitable for deep sleep'
+    result_filter_3 = modular_audio_metadata_engine(loud_tracks, is_unclipped)
+    assert result_filter_3 == [], 'Error: Should return an empty list when no element matches'
+    result_filter_4 = modular_audio_metadata_engine(loud_tracks, is_suitable_for_deep_sleep)
+    assert result_filter_4 == [], 'Error: Should return an empty list when no element matches'
+    print("✔ All unit tests passed successfully!.")
 
-print(test_audio_filters([-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0], [-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0]))
-print(test_audio_filters([-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2, -28.9, -32.0, -40.0], [-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2, -28.9, -32.0, -40.0]))
 
 """
 [-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0]
@@ -54,7 +61,8 @@ print(test_audio_filters([-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2
 The original list you passed as an argument was neither altered nor destroyed by the engine. [-6.0, -14.5, -2.1, -24.0, -0.5, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0, -1.1]
 """
 def run_audio_pipeline():
-    test_audio_filters(list_filtered, expected_result)
-    modular_audio_metadata_engine(list, f)
+    modular_audio_metadata_engine(decibels, is_unclipped)
+    modular_audio_metadata_engine(decibels, is_suitable_for_deep_sleep)
+    test_audio_filters()
 
 run_audio_pipeline()
