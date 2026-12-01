@@ -19,10 +19,9 @@ def build_video_database():
     "binaural_left_hz": 528,
     "binaural_right_hz": 534,
     "detunement_lfo_hz": "Theta (6 Hz)",
-    "pad_software": "Audacity Native Tone Generator",
     "chord_notes": "C2, C3, G3, C4 (Root Note Do/C - Cosmic Tuning A=444Hz)",
-    "nature_soundscape": "Gentle Forest Rain (Lluvia fina de bosque)",
-    "color_palette_hex": "#010218, #000041, #00ffef (Cian Eléctrico / Espacio Profundo)",
+    "nature_soundscape": "Gentle Forest Rain",
+    "color_palette_hex": "#010218, #000041, #00ffef",
     "visual_style": "3D Particle Starfield & Cyan Nebula",
     "audacity_pad_bb_recipe": {
       "left_channel_l_100": {
@@ -47,10 +46,9 @@ def build_video_database():
         "pista_4_hz": 267.6,
         "pista_4_amp": 0.06
       },
-      "global_processing": "Mix and Render to Stereo, Reverb Room Size 90%, Fader Volume -12dB to -15dB"
     },
     "audacity_bowl_recipe": {
-      "root_note": "C (Do Natural - Frecuencia Milagrosa de Transformación)",
+      "root_note": "C (Miraculous Frequency of Transformation)",
       "track_1_base_hz": 528.0,
       "track_1_amplitude": 0.40,
       "track_2_fifth_harmonic_hz": 792.0,
@@ -68,10 +66,9 @@ def build_video_database():
     "binaural_left_hz": 432,
     "binaural_right_hz": 438,
     "detunement_lfo_hz": "Theta (6 Hz)",
-    "pad_software": "Audacity Native Tone Generator",
     "chord_notes": "A1, A2, E3, A3 (Root Note La/A - Cosmic Tuning A=432Hz Standard)",
-    "nature_soundscape": "Semi-Frozen Crystal River (Río semi-congelado de montaña)",
-    "color_palette_hex": "#010215, #d4af37, #000026 (Oro Cósmico / Noche Sagrada)",
+    "nature_soundscape": "Semi-Frozen Crystal River",
+    "color_palette_hex": "#010215, #d4af37, #000026",
     "visual_style": "Golden Cosmic Nebula & Slow Starfield",
     "audacity_pad_bb_recipe": {
       "left_channel_l_100": {
@@ -96,10 +93,9 @@ def build_video_database():
         "pista_4_hz": 226.0,
         "pista_4_amp": 0.06
       },
-      "global_processing": "Mix and Render to Stereo, Reverb Room Size 90%, Fader Volume -12dB to -15dB"
     },
     "audacity_bowl_recipe": {
-      "root_note": "A (La Natural - Afinación Pitagórica Natural)",
+      "root_note": "A (Natural Pythagorean Tuning)",
       "track_1_base_hz": 432.0,
       "track_1_amplitude": 0.40,
       "track_2_fifth_harmonic_hz": 648.0,
@@ -116,10 +112,9 @@ def build_video_database():
     "binaural_left_hz": 963,
     "binaural_right_hz": 969,
     "detunement_lfo_hz": "Theta (6 Hz)",
-    "pad_software": "Audacity Native Tone Generator",
     "chord_notes": "B1, B2, F#3, B3 (Root Note Si/B - Cosmic Tuning A=444Hz)",
-    "nature_soundscape": "Slaley Forest Conifer Wind (Viento tridimensional en pinos ORTF)",
-    "color_palette_hex": "#010215, #8a2be2, #000029 (Aura Violeta / Amatista Mística)",
+    "nature_soundscape": "Slaley Forest Conifer Wind",
+    "color_palette_hex": "#010215, #8a2be2, #000029",
     "visual_style": "Advanced 3D Purple Nebula (Speed 0.04)",
     "audacity_pad_bb_recipe": {
       "left_channel_l_100": {
@@ -144,15 +139,106 @@ def build_video_database():
         "pista_4_hz": 252.9,
         "pista_4_amp": 0.06
       },
-      "global_processing": "Mix and Render to Stereo, Reverb Room Size 90%, Fader Volume -12dB to -15dB"
     },
     "audacity_bowl_recipe": {
-      "root_note": "B (Si Natural - Frecuencia de la Corona / Conexión Divina)",
+      "root_note": "B (Crown Frequency / Divine Connection)",
       "track_1_base_hz": 963.0,
       "track_1_amplitude": 0.40,
       "track_2_fifth_harmonic_hz": 1444.5,
       "track_2_amplitude": 0.15,
       "track_3_bowl_beating_hz": 2407.5,
+      "track_3_amplitude": 0.05,
+      "effects_applied": "Phaser (LFO 0.1Hz, Depth 70, Dry/Wet 64, Output -1.0dB)"
+    }
+  },
+  {
+    "video_number": 4,
+    "theme": "Dissolve Fear & Anxiety – Divine Grounding Meditation",
+    "solfeggio_base_hz": 396,
+    "binaural_left_hz": 396,
+    "binaural_right_hz": 402,
+    "detunement_lfo_hz": "Theta (6 Hz)",
+    "chord_notes": "G1, G2, D3, G3 (Root Note Sol/G - Cosmic Tuning A=444Hz)",
+    "nature_soundscape": "Crackling Night Campfire",
+    "color_palette_hex": "#010210, #3e1a00, #ff4500",
+    "visual_style": "3D Cinematic Floating Embers & Dark Warm Nebula",
+    "audacity_pad_bb_recipe": {
+      "left_channel_l_100": {
+        "pistas_mono": 4,
+        "pista_1_hz": 49.0,
+        "pista_1_amp": 0.12,
+        "pista_2_hz": 98.0,
+        "pista_2_amp": 0.10,
+        "pista_3_hz": 146.8,
+        "pista_3_amp": 0.08,
+        "pista_4_hz": 196.0,
+        "pista_4_amp": 0.06
+      },
+      "right_channel_r_100": {
+        "pistas_mono": 4,
+        "pista_1_hz": 55.0,
+        "pista_1_amp": 0.12,
+        "pista_2_hz": 104.0,
+        "pista_2_amp": 0.10,
+        "pista_3_hz": 152.8,
+        "pista_3_amp": 0.08,
+        "pista_4_hz": 202.0,
+        "pista_4_amp": 0.06
+      },
+    },
+    "audacity_bowl_recipe": {
+      "root_note": "G (Sol Natural)",
+      "track_1_base_hz": 396.0,
+      "track_1_amplitude": 0.40,
+      "track_2_fifth_harmonic_hz": 594.0,
+      "track_2_amplitude": 0.15,
+      "track_3_bowl_beating_hz": 990.0,
+      "track_3_amplitude": 0.05,
+      "effects_applied": "Phaser (LFO 0.1Hz, Depth 70, Dry/Wet 64, Output -1.0dB)"
+    }
+  },
+  {
+    "video_number": 5,
+    "theme": "Harmonic Connections – Heart Chakra Harmonization",
+    "solfeggio_base_hz": 639,
+    "binaural_left_hz": 639,
+    "binaural_right_hz": 645,
+    "detunement_lfo_hz": "Theta (6 Hz)",
+    "chord_notes": "F1, F2, C3, F3 (Root Note Fa/F - Cosmic Tuning A=444Hz)",
+    "nature_soundscape": "Sequoyah Ancient River",
+    "color_palette_hex": "#010215, #00ff87, #ffb6c1",
+    "visual_style": "3D Fluid Geometry Pink Particles & Deep Emerald Nebula",
+    "audacity_pad_bb_recipe": {
+      "left_channel_l_100": {
+        "pistas_mono": 4,
+        "pista_1_hz": 43.6,
+        "pista_1_amp": 0.12,
+        "pista_2_hz": 87.3,
+        "pista_2_amp": 0.10,
+        "pista_3_hz": 130.8,
+        "pista_3_amp": 0.08,
+        "pista_4_hz": 174.6,
+        "pista_4_amp": 0.06
+      },
+      "right_channel_r_100": {
+        "pistas_mono": 4,
+        "pista_1_hz": 49.6,
+        "pista_1_amp": 0.12,
+        "pista_2_hz": 93.3,
+        "pista_2_amp": 0.10,
+        "pista_3_hz": 136.8,
+        "pista_3_amp": 0.08,
+        "pista_4_hz": 180.6,
+        "pista_4_amp": 0.06
+      },
+    },
+    "audacity_bowl_recipe": {
+      "root_note": "F (Fa Natural)",
+      "track_1_base_hz": 639.0,
+      "track_1_amplitude": 0.40,
+      "track_2_fifth_harmonic_hz": 958.5,
+      "track_2_amplitude": 0.15,
+      "track_3_bowl_beating_hz": 1597.5,
       "track_3_amplitude": 0.05,
       "effects_applied": "Phaser (LFO 0.1Hz, Depth 70, Dry/Wet 64, Output -1.0dB)"
     }
