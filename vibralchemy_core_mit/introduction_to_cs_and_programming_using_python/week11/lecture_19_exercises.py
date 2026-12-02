@@ -1,47 +1,138 @@
 ###################### YOU TRY IT ####################
 # Write a function that meets this spec.
+class Animal(object):
+    def __init__(self, age):
+        self.age = age
+        self.name = None
+    def __str__(self):
+        return "animal:"+str(self.name)+":"+str(self.age)
+    def get_age(self):
+        return self.age
+    def get_name(self):
+        return self.name
+    def set_age(self, newage):
+        self.age = newage
+    def set_name(self, newname=""):
+        self.name = newname
+
 def make_animals(L1, L2):
-    """ L1 is a list if ints and L2 is a list of str
+    """ L1 is a list of ints and L2 is a list of str
         L1 and L2 have the same length
     Creates a list of Animals the same length as L1 and L2.
     An animal object at index i has the age and name
     corresponding to the same index in L1 and L2, respectively. """
-    # your code here
-
+    L = []
+    for i in range(len(L1)):
+        age = L1[i]
+        name = L2[i]
+        new_animal = Animal(age)
+        new_animal.set_name(name)
+        L.append(new_animal)
+    return L
 
 L1 = [2,5,1]
 L2 = ["blobfish", "crazyant", "parafox"]
-# animals = make_animals(L1, L2)
-# print(animals)     # note this prints a list of animal objects
-# for i in animals:  # this prints the indivdual animals
-#     print(i)
+animals = make_animals(L1, L2)
+print(animals)     # note this prints a list of animal objects
+for i in animals:  # this prints the indivdual animals
+    print(i)
 
+"""
+Output:
+[<__main__.Animal object at 0x7f76ee462990>, <__main__.Animal object at 0x7f76ee479a10>, <__main__.Animal object at 0x7f76ee491e10>]
+animal:blobfish:2
+animal:crazyant:5
+animal:parafox:1
+"""
 #######################################################
 
 ################# YOU TRY IT #####################
+class Animal(object):
+    def __init__(self, age):
+        self.age = age
+        self.name = None
+    def __str__(self):
+        return "animal:"+str(self.name)+":"+str(self.age)
+    def get_age(self):
+        return self.age
+    def get_name(self):
+        return self.name
+    def set_age(self, newage):
+        self.age = newage
+    def set_name(self, newname=""):
+        self.name = newname
+
+
 class Rabbit(Animal):
     """ A subclass of Animal """
     def speak(self):
         """ prints the string meep to the console """
-        # your code here
+        print("meep")
 
     def __str__(self):
         """ Repr as "rabbit", a colon, self's name, a colon, self's age """
-        # your code here
+        return "rabbit: " + str(self.name) + ": " + str(self.age)
    
 r = Rabbit(5)
-# print(r)
-# r.speak()
-# r.set_name('fluffy')
-# print(r)
+print(r)
+r.speak()
+r.set_name('fluffy')
+print(r)
+
+"""
+Output:
+rabbit: None: 5
+meep
+rabbit: fluffy: 5
+"""
 
 ######################## YOU TRY IT #####################
 # Write the function according to this spec
+class Animal(object):
+    def __init__(self, age):
+        self.age = age
+        self.name = None
+    def __str__(self):
+        return "animal:"+str(self.name)+":"+str(self.age)
+    def get_age(self):
+        return self.age
+    def get_name(self):
+        return self.name
+    def set_age(self, newage):
+        self.age = newage
+    def set_name(self, newname=""):
+        self.name = newname
+
+class Cat(Animal):
+    def speak(self):
+        print("meow")
+    def __str__(self):
+        return "cat:"+str(self.name)+":"+str(self.age)
+
+class Person(Animal):
+    def __init__(self, name, age):
+        Animal.__init__(self, age)
+        self.set_name(name)
+        self.friends = []
+    def get_friends(self):
+        return self.friends.copy()
+    def add_friend(self, fname):
+        if fname not in self.friends:
+            self.friends.append(fname)
+    def speak(self):
+        print("hello")
+    def age_diff(self, other):
+        diff = self.age - other.age
+        print(abs(diff), "year difference")
+    def __str__(self):
+        return "person:"+str(self.name)+":"+str(self.age)
+
 def make_pets(d):
     """ d is a dict mapping a Person obj to a Cat obj
     Prints, on each line, the name of a person, 
     a colon, and the name of that person's cat """
-    # your code here
+    for p, c in d.items():   
+        print(f'{p.get_name()}:{c.get_name()}')
 
 
 p1 = Person("ana", 86)
@@ -51,9 +142,13 @@ c1.set_name("furball")
 c2 = Cat(1)
 c2.set_name("fluffsphere")
 
-# d = {p1:c1, p2:c2}
-# make_pets(d)  # prints ana:furball
-       #        james:fluffsphere
+d = {p1:c1, p2:c2}
+make_pets(d)  
+"""
+Output: 
+ana:furball
+james:fluffsphere
+"""
 
 ##########################################################
 ##################################################

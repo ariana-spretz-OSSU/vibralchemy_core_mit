@@ -111,18 +111,51 @@ print(type(f1r))    # Output: <class '__main__.Fraction'>
 #Question 1.
 # Add a method to the Circle class that allows you to print a Circle object
 # (you decide how to best represent it!)
-def __str__(self):
-    """ A Circle's string representation is the radius """
-    return str(self.radius)
+class Circle(object):
+    def __init__(self, center, radius):        
+        if isinstance(center, Coordinate) and isinstance(radius, int):
+            self.center = center
+            self.radius = radius
+        else:
+            raise ValueError("Center must be Coordinate and radius must be int.")
+        
+    def __str__(self):
+        """ A Circle's string representation is the radius """
+        return str(self.radius)
 
 #Question 2.
-def __pow__(self, other):
-    """ other is a Fraction object
-    Returns a new Fraction object representing self ** other """
-    exponent = other.num / other.denom
-    new_num = self.num ** exponent
-    new_denom = self.denom ** exponent
-    return Fraction(new_num, new_denom)
+class Fraction(object):
+    def __init__(self, num, denom):
+        """ num and denom are integers """
+        self.num = num
+        self.denom = denom
+        
+    def reduce(self):
+        def gcd(n, d):
+            while d != 0:
+                (d, n) = (n % d, d)
+            return n
+            
+        if self.denom == 0:
+            return None
+        elif self.denom == 1:
+            return Fraction(self.num, self.denom)
+        else:
+            greatest_common_divisor = gcd(self.num, self.denom)
+            top = int(self.num / greatest_common_divisor)
+            bottom = int(self.denom / greatest_common_divisor)
+            return Fraction(top, bottom)
+            
+    def __str__(self):
+        """ Returns a string representation of self """
+        return str(self.num) + "/" + str(self.denom)
+    def __pow__(self, other):
+        """ other is a Fraction object
+        Returns a new Fraction object representing self ** other """
+        exponent = other.num / other.denom
+        new_num = self.num ** exponent
+        new_denom = self.denom ** exponent
+        return Fraction(new_num, new_denom)
 
 a = Fraction(4, 9)
 b = Fraction(1, 2) 
