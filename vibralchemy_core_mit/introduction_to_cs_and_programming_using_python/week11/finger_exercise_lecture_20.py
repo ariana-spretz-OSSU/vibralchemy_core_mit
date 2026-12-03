@@ -25,13 +25,14 @@ class Container(object):
         """
         Returns the length of the container list
         """
-    # Your code here
+        return len(self.myList)
+        
     def add(self, elem):
         """
         Adds the elem to one end of the container list, keeping the end
         you add to consistent. Does not return anything
         """
-    # Your code here
+        self.myList.append(elem)
 
 class Queue(Container):
     """
@@ -42,4 +43,23 @@ class Queue(Container):
         The oldest element in the container list is removed
         Returns the element removed or None if the stack contains no elements
         """
-        # Your code here
+        for i in range(len(self.myList[:])):
+            if self.myList == []:
+                return None
+            return self.myList.pop(0)
+
+q = Queue()
+
+print("INitial size:", q.size())          # Output: 0
+print("Remove from empty queue:", q.remove()) # Output: None
+
+q.add(10)
+q.add(20)
+q.add(30)
+print("Size after adding 3:", q.size()) # Output: 3
+
+print("First remove:", q.remove())         # Output: 10
+print("Second remove:", q.remove())        # Output: 20
+print("Current size:", q.size())           # Output: 1
+print("Third remove:", q.remove())         # Output: 30
+print("Fourth remove (already empty):", q.remove()) # Output: None

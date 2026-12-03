@@ -155,52 +155,93 @@ james:fluffsphere
 ######### AT HOME ###############
 ##################################################
 # Write the class Employee as a subclass of Person
-class Employee(Person):
-    """ An Employee contains an extra data attribute, salary as an int """
+class Animal(object):
+    def __init__(self, age):
+        self.age = age
+        self.name = None
+    def __str__(self):
+        return "animal:"+str(self.name)+":"+str(self.age)
+    def get_age(self):
+        return self.age
+    def get_name(self):
+        return self.name
+    def set_age(self, newage):
+        self.age = newage
+    def set_name(self, newname=""):
+        self.name = newname
+
+class Person(Animal):
     def __init__(self, name, age):
-        """ initializes self as a Person with a salary data attribute, initially 0 """
-        pass
+        Animal.__init__(self, age)
+        self.set_name(name)
+        self.friends = []
+    def get_friends(self):
+        return self.friends.copy()
+    def add_friend(self, fname):
+        if fname not in self.friends:
+            self.friends.append(fname)
+    def speak(self):
+        print("hello")
+    def age_diff(self, other):
+        diff = self.age - other.age
+        print(abs(diff), "year difference")
+    def __str__(self):
+        return "person:"+str(self.name)+":"+str(self.age)
+
+class Employee(Person):
+    def __init__(self, name, age):
+        super().__init__(name, age)
+        self.salary = 0
+        self.past_salaries = [0]
+        
     def get_salary(self):
-        """ returns self's salary """
-        pass
+        return self.salary
+
     def set_salary(self, s):
-        """ s is an int
-        Sets self's salary data attribute to s """
-        pass
+        self.salary = s
+        self.past_salaries.append(self.salary)
+        
     def salary_change(self, n):
-        """ n is an int (positive or negative)
-        Adds n to self's salary. If the result is negative, sets 
-        self's salary to 0. Otherwise sets self's salary to the new value. """
-        pass
+        result = self.salary + n
+        if result <= 0:
+            self.salary = 0
+        else:
+            self.salary = result
+        self.past_salaries.append(self.salary)
+
     def has_friends(self):
-        """ Returns True if self's friend list is empty and False otherwise """
-        pass    
+        super().get_friends()
+        if self.friends == []:
+            return False
+        else:
+            return True
+            
     def past_salaries_list(self):
-        """ Keeps track of all salaries self has had in the order they've changed. 
-        i.e. whenever the salary changes, keep track of it.
-        Hint: you may need to add an additional data attribute to Employee.
-        Returns a copy of the list of all salaries self has had, in order. """
-        pass
+        return self.past_salaries.copy()
+        
     def past_salary_freq(self):
-        """ Returns a dictionary where the key is a salary number and the 
-        value is how many times self's salary has changed to that number. """
-        pass
+        salary_dict = {}
+        for s in self.past_salaries:
+            if s in salary_dict:
+                salary_dict[s] += 1
+            else:
+                salary_dict[s] = 1
+        return salary_dict
 
 # # For example:
-# e = Employee("ana", 35)
-# print(e.get_salary())   # prints 0
-# e.set_salary(1000)
-# print(e.get_salary())   # prints 1000
-# e.salary_change(2000)
-# print(e.get_salary())   # prints 3000
-# e.salary_change(-50000)
-# print(e.get_salary())   # prints 0
-# print(e.has_friends())  # prints False
-# e.add_friend("bob")
-# print(e.has_friends())  # prints True
-# print(e.past_salaries_list())  # prints [0, 1000, 3000, 0]
-# print(e.past_salary_freq())  # prints {0: 2, 1000: 1, 3000: 1}
-
+e = Employee("ana", 35)
+print(e.get_salary())   # Output: 0
+e.set_salary(1000)
+print(e.get_salary())   # Output: 1000
+e.salary_change(2000)
+print(e.get_salary())   # Output: 3000
+e.salary_change(-50000)
+print(e.get_salary())   # Output: 0
+print(e.has_friends())  # Output: False
+e.add_friend("bob")
+print(e.has_friends())  # Output: True
+print(e.past_salaries_list())  # Output: [0, 1000, 3000, 0]
+print(e.past_salary_freq())  # Output: {0: 2, 1000: 1, 3000: 1}
 
 # Write a function that meets this specification
 def counts(L):
@@ -209,18 +250,31 @@ def counts(L):
       * how many Person objects are in L
       * how many Employee objects are in L 
       * the number of unique names among Employee and Person objects """
-    pass
+    person_count = 0
+    employee_count = 0
+    unique_names = []
 
-# For example:
-# make employees and people
-# L = []
-# L.append(Person('ana',8))
-# L.append(Person('bob',25))
-# L.append(Employee('ana',35))
-# L.append(Employee('cara',18))
-# L.append(Employee('dan',53))
-# # call function
-# print(counts(L))    # prints (2,3,4)
+    for obj in L:
+        if type(obj) == Person:
+            person_count += 1
+        elif type(obj) == Employee:
+            employee_count += 1
+            
+        name = obj.get_name()
+        if name not in unique_names:
+            unique_names.append(name)
+
+    return (person_count, employee_count, len(unique_names))
+
+L = []
+L.append(Person('ana', 8))
+L.append(Person('bob', 25))
+L.append(Employee('ana', 35))
+L.append(Employee('cara', 18))
+L.append(Employee('dan', 53))
+
+print(counts(L))    # Output: (2, 3, 4)
+
 
 
 ##################################################

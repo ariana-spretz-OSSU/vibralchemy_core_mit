@@ -96,6 +96,18 @@ class SwimWorkout(Workout):
         self.icon = '🏊‍'
         self.type = 'Swimming'
         self.pace = pace
+        self.numlaps = 0  
+    
+    def count_lap(self):
+        """Increment the number of laps by 1"""
+        self.numlaps += 1
+
+    def get_average_laptime(self):
+        """Return the average laptime for the workout in seconds"""
+        if self.numlaps == 0:
+            return None
+        else:
+            return self.get_duration().total_seconds() / self.numlaps
         
     def get_pace(self):
         """Return the pace of the workout"""
@@ -109,7 +121,29 @@ class SwimWorkout(Workout):
             return SwimWorkout.cal_per_hr * (self.end - self.start).total_seconds() / 3600.0
         else:
             return self.calories
+    def __str__(self):
+        width = 16
+        retstr =  f"|{'–'*width}|\n"
+        retstr += f"|{' ' *width}|\n"
+        retstr += f"| {self.icon}{' '*(width-3)}|\n"  #assume width of icon is 2 chars - len('🏊‍');  doesn't do what you'd expect
+        retstr += f"| {self.type}{' '*(width-len(self.type)-1)}|\n"
+        retstr += f"|{' ' *width}|\n"
+        duration_str = str(self.get_duration())
+        retstr += f"| {duration_str}{' '*(width-len(duration_str)-1)}|\n"
+        cal_str = f"{round(self.get_calories(),1)}"
+        retstr += f"| {cal_str} Calories {' '*(width-len(cal_str)-11)}|\n"
+        laps_str = f"{self.numlaps}"
+        retstr += f"| {laps_str} Laps {' '*(width-len(laps_str)-7)}|\n"
+
+        retstr += f"|{' ' *width}|\n"
+        retstr +=  f"|{'_'*width}|\n"
+
+        return retstr
     
+    def end_swim_workout(self):
+        """Prints Workout Complete and the Workout summary"""
+        print("Workout Complete")
+        print(self.__str__())
 
 # Exercise 1: Modify the Swim Workout Class 
 # 1) Create a new attribute for swim workout called numlaps
@@ -125,8 +159,53 @@ class SwimWorkout(Workout):
 # 5) Write a new method end_swim_workout which prints Workout Complete and 
 # the Workout summary given by the updated __str__ dunder method
 
+test_swim = SwimWorkout('1/1/2021 10:00 AM', '1/1/2021 10:30 AM')
 
+print("Initial laps:", test_swim.numlaps) # Output: Initial laps: 0
 
+print("Average with 0 laps:", test_swim.get_average_laptime()) # Output: Average with 0 laps: None
+
+test_swim.count_lap()
+test_swim.count_lap()
+test_swim.count_lap()
+print("Laps after 3 calls to count_lap:", test_swim.numlaps) # Output: Laps after 3 calls to count_lap: 3
+
+print("Average with 3 laps:", test_swim.get_average_laptime()) # Output: Average with 3 laps: 600.0
+
+print("Summary with print(test_swim):") 
+print(test_swim)
+
+"""
+Output: Summary with print(test_swim):
+|––––––––––––––––|
+|                |
+| 🏊‍             |
+| Swimming       |
+|                |
+| 0:30:00        |
+| 200.0 Calories |
+| 3 Laps         |
+|                |
+|________________|
+"""
+print("Calling end_swim_workout():")
+test_swim.end_swim_workout() 
+
+"""
+Output: Calling end_swim_workout():
+Calling end_swim_workout():
+Workout Complete
+|––––––––––––––––|
+|                |
+| 🏊‍             |
+| Swimming       |
+|                |
+| 0:30:00        |
+| 200.0 Calories |
+| 3 Laps         |
+|                |
+|________________|
+"""
 
 # Exercise 2: Using the New Class 
 
@@ -139,8 +218,26 @@ class SwimWorkout(Workout):
 
 # 4) Display workout summary
 
-    
-    
-        
+test_swim2 = SwimWorkout('9/30/2021 2:20 PM', '9/30/2021 2:50 PM')
+for _ in range(40):
+    test_swim2.count_lap()
+
+print("Average laptime for test_swim2:", test_swim2.get_average_laptime()) # Output: Average laptime for test_swim2: 45.0
+print("Summary for test_swim2:") 
+print(test_swim2)
+
+"""
+Summary for test_swim2:
+|––––––––––––––––|
+|                |
+| 🏊‍             |
+| Swimming       |
+|                |
+| 0:30:00        |
+| 200.0 Calories |
+| 40 Laps        |
+|                |
+|________________|
+"""
 
 
