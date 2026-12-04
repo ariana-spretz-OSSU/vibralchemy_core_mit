@@ -11,8 +11,7 @@ def parse_gain_input():
 
 def apply_gain_safely(gain_db):
     assert gain_db <= 0.0, 'Clipping Error: Gain cannot exceed 0.0 dB'
-    return (f'Gain safely set to {gain_db} dB.')
-
+    return f'Gain safely set to {gain_db} dB.'
 def run_gain_validator():
     try:
         gain_given = parse_gain_input()

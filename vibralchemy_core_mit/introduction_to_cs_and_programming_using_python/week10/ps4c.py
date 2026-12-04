@@ -80,7 +80,20 @@ def decrypt_message_try_pads(ciphertext, pads):
 
     Returns: (PlaintextMessage) A message with the decrypted ciphertext and the best pad
     '''
-    raise NotImplementedError  # delete this line and replace with your code here
+    word_list = load_words(WORDLIST_FILENAME)
+    max_valid_words = 0
+    best_plaintext = None
+
+    for pad in pads:
+        decrypted_msg = ciphertext.decrypt_message(pad)
+        words = decrypted_msg.get_text().split()
+        valid_words = sum(1 for w in words if is_word(word_list, w))
+
+        if valid_words >= max_valid_words:
+            max_valid_words = valid_words
+            best_plaintext = decrypted_msg
+
+    return best_plaintext
 
 
 def decode_story():
@@ -89,14 +102,16 @@ def decode_story():
     Hint: use the helper functions get_story_string and get_story_pads and your EncryptedMessage class.
 
     Returns: (string) the decoded story
-
     '''
-    raise NotImplementedError  # delete this line and replace with your code here
+    story_str = get_story_string()
+    pads = get_story_pads()
+    encrypted_msg = ps4b.EncryptedMessage(story_str)
+    decrypted_msg = decrypt_message_try_pads(encrypted_msg, pads)
+    return decrypted_msg.get_text()
 
-
-
-if __name__ == '__main__':
+    
+    
+    if __name__ == '__main__':
     # # Uncomment these lines to try running decode_story()
-    # story = decode_story()
-    # print("Decoded story: ", story)
-    pass
+        story = decode_story()
+        print("Decoded story: ", story)

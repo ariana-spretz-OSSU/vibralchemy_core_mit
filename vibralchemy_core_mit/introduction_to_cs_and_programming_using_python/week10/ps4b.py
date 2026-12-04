@@ -15,7 +15,7 @@ class Message(object):
         a Message object has one attribute:
             the message text
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        self.message_text = input_text
 
     def __repr__(self):
         '''
@@ -32,7 +32,7 @@ class Message(object):
 
         Returns: (string) the message text
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        return self.message_text
 
     def shift_char(self, char, shift):
         '''
@@ -44,8 +44,10 @@ class Message(object):
 
         Returns: (string) the shifted character with ASCII value in the range [32, 126]
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+    def shift_char(self, char, shift):
+        return chr((ord(char) - 32 + shift) % 95 + 32)
 
+        
     def apply_pad(self, pad):
         '''
         Used to calculate the ciphertext produced by applying a one time pad to the message text.
@@ -57,7 +59,7 @@ class Message(object):
 
         Returns: (string) The ciphertext produced using the one time pad
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        return ''.join([self.shift_char(self.message_text[i], pad[i]) for i in range(len(self.message_text))])
 
 
 class PlaintextMessage(Message):
@@ -75,7 +77,10 @@ class PlaintextMessage(Message):
                 or generated randomly using self.generate_pad() if pad is None)
             the ciphertext (string, input_text encrypted using the pad)
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        super().__init__(input_text)
+        self.pad = pad.copy() if pad is not None else self.generate_pad()
+        self.ciphertext = self.apply_pad(self.pad)
+
 
     def __repr__(self):
         '''
@@ -96,7 +101,8 @@ class PlaintextMessage(Message):
 
         Returns: (list of integers) the new one time pad
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        one_time_pad = [random.randint(0, 109) for i in range(len(self.message_text))]
+        return one_time_pad
 
     def get_pad(self):
         '''
@@ -104,7 +110,7 @@ class PlaintextMessage(Message):
 
         Returns: (list of integers) a COPY of your pad
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        return self.pad.copy()
 
     def get_ciphertext(self):
         '''
@@ -112,7 +118,7 @@ class PlaintextMessage(Message):
 
         Returns: (string) the ciphertext
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        return self.ciphertext
 
     def change_pad(self, new_pad):
         '''
@@ -124,7 +130,8 @@ class PlaintextMessage(Message):
 
         Returns: nothing
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        self.pad = new_pad.copy()
+        self.ciphertext = self.apply_pad(self.pad)
 
 
 class EncryptedMessage(Message):
@@ -137,7 +144,7 @@ class EncryptedMessage(Message):
         an EncryptedMessage object inherits from Message. It has one attribute:
             the message text (ciphertext)
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        super().__init__(input_text)
 
     def __repr__(self):
         '''
@@ -157,4 +164,6 @@ class EncryptedMessage(Message):
 
         Returns: (PlaintextMessage) the decrypted message (containing the pad)
         '''
-        raise NotImplementedError  # delete this line and replace with your code here
+        negative_pad = [-x for x in pad]
+        decrypted_text = self.apply_pad(negative_pad)
+        return PlaintextMessage(decrypted_text, pad) 
