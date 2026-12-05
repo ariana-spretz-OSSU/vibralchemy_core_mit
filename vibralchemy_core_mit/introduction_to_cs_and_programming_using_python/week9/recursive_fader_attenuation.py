@@ -12,7 +12,7 @@ def calculate_attenuation_curve(current_db, step_db, min_db=-30):
         return calculate_attenuation_curve(current_db - step_db, step_db, min_db)
 
 def validate_attenuation_params(current_db, step_db):
-    assert current_db >= 0.0, "Hardware Protection Error: Initial volume cannot exceed 0.0 dB."
+    assert current_db <= 0.0, "Hardware Protection Error: Initial volume cannot exceed 0.0 dB."
     assert step_db > 0.0, "Recursion Guard Error: Attenuation step_db must be strictly greater than 0 to prevent infinite recursion."
     
 def run_attenuation_simulation(current_db, step_db, min_db=-30):
@@ -22,7 +22,7 @@ def run_attenuation_simulation(current_db, step_db, min_db=-30):
 run_attenuation_simulation(0.0, 5.0)
 run_attenuation_simulation(0.0, 7.0)
 run_attenuation_simulation(-30.0, 5.0)
-run_attenuation_simulation(0.0, -5.0)
+#run_attenuation_simulation(0.0, -5.0)
 
 
     
