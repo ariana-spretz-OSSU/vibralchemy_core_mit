@@ -8,64 +8,78 @@ import time
 
 def generate_frequency_spectrum(sample_size):
     random_freq = [random.uniform(20.0, 20000.0) for _ in range(sample_size)]
-    sorted_frequencies = random_freq.sort()
+    sorted_frequencies = sorted(random_freq)
     return sorted_frequencies
 
 def binary_search_frequencies(sorted_frequencies, target):
-    sorted_f = generate_frequency_spectrum()
     low = 0
-    high = len(sorted_f) - 1
+    high = len(sorted_frequencies) - 1
     steps = 0
     while low <= high:
         steps += 1
         mid = (low + high) // 2
-        if sorted_f[mid] == target:
+        if sorted_frequencies[mid] == target:
             return mid, steps
-        elif sorted_f[mid] < target:
+        elif sorted_frequencies[mid] < target:
             low = mid + 1
         else:
             high = mid - 1
     return - 1, steps
 
 def run_big_o_experiment():
-    start_time = time.perf_counter()
-    binary_search_frequencies = binary_search_frequencies(1000)
-    end_time = time.perf_counter()
-    elapsed_time_1000 = end_time - start_time
-
-    start_time = time.perf_counter()
-    binary_search_frequencies = binary_search_frequencies(10000)
-    end_time = time.perf_counter()
-    elapsed_time_10000 = end_time - start_time
-
-    start_time = time.perf_counter()
-    binary_search_frequencies = binary_search_frequencies(100000)
-    end_time = time.perf_counter()
-    elapsed_time_100000 = end_time - start_time
-
-    start_time = time.perf_counter()
-    binary_search_frequencies = binary_search_frequencies(1000000)
-    end_time = time.perf_counter()
-    elapsed_time_1000000 = end_time - start_time
-
-    start_time = time.perf_counter()
-    binary_search_frequencies = binary_search_frequencies(-1)
-    end_time = time.perf_counter()
-    elapsed_time_1000000 = end_time - start_time
-
-    report = f"""
-          ___Report___
-    --- Linear Scan O(n) ---
-    Sample size: {sample_size} frequencies
-    Total operations executed: {ops_linear}
-    Physical execution time: {elapsed_linear:.6f} seconds
-
-    --- Quadratic Harmonic Check O(n^2) ---
-    Sample size: {sample_size} frequencies
-    Total operations executed: {ops_quadratic}
-    Physical execution time: {elapsed_quadratic:.6f} seconds
-    Report Completed."""
-
-    print(report)
-
+    print('------------------'.center(50, ' '))
+    print('Report'.center(50, '-'))
+    for size in [1000, 10000, 100000, 10000000]:
+        spectrum = generate_frequency_spectrum(sample_size=size)
+        target = spectrum[-1]
+        start_time = time.perf_counter()
+        found_index, steps = binary_search_frequencies(spectrum, target)
+        end_time = time.perf_counter()
+        elapsed_time = end_time - start_time
+        report = f"""
+=== Big O Empirical Benchmark: Binary Search O(log n) ===
+Input size: {len(spectrum)} frequencies
+Target found at index: {found_index}
+Operations: {steps}
+Time: {elapsed_time:.6f} seconds
+"""
+        print(report)
     
+    print('Report Completed.')
+
+run_big_o_experiment()
+
+"""
+Output:
+                ------------------
+----------------------Report----------------------
+
+=== Big O Empirical Benchmark: Binary Search O(log n) ===
+Input size: 1000 frequencies
+Target found at index: 999
+Operations: 10
+Time: 0.000004 seconds
+
+
+=== Big O Empirical Benchmark: Binary Search O(log n) ===
+Input size: 10000 frequencies
+Target found at index: 9999
+Operations: 14
+Time: 0.000004 seconds
+
+
+=== Big O Empirical Benchmark: Binary Search O(log n) ===
+Input size: 100000 frequencies
+Target found at index: 99999
+Operations: 17
+Time: 0.000009 seconds
+
+
+=== Big O Empirical Benchmark: Binary Search O(log n) ===
+Input size: 10000000 frequencies
+Target found at index: 9999999
+Operations: 24
+Time: 0.000021 seconds
+
+Report Completed.
+"""

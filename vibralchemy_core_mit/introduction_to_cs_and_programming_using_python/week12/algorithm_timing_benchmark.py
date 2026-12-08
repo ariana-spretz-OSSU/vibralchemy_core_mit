@@ -46,17 +46,18 @@ def run_hardware_benchmark():
     end_time = time.perf_counter()
     elapsed_quadratic = end_time - start_time
     report = f"""
-          ___Report___
-    --- Linear Scan O(n) ---
-    Sample size: {sample_size} frequencies
-    Total operations executed: {ops_linear}
-    Physical execution time: {elapsed_linear:.6f} seconds
+___Report___
+--- Linear Scan O(n) ---
+Sample size: {sample_size} frequencies
+Total operations executed: {ops_linear}
+Physical execution time: {elapsed_linear:.6f} seconds
 
-    --- Quadratic Harmonic Check O(n^2) ---
-    Sample size: {sample_size} frequencies
-    Total operations executed: {ops_quadratic}
-    Physical execution time: {elapsed_quadratic:.6f} seconds
-    Report Completed."""
+--- Quadratic Harmonic Check O(n²) ---
+Sample size: {sample_size} frequencies
+Total operations executed: {ops_quadratic}
+Physical execution time: {elapsed_quadratic:.6f} seconds
+Report Completed.
+"""
 
     print(report)
 
@@ -65,15 +66,15 @@ run_hardware_benchmark()
     
 """
 Output:
-      ___Report___
-    --- Linear Scan O(n) ---
-    Sample size: 15000 frequencies
-    Total operations executed: 15000
-    Physical execution time: 0.004178 seconds
+___Report___
+--- Linear Scan O(n) ---
+Sample size: 15000 frequencies
+Total operations executed: 15000
+Physical execution time: 0.004178 seconds
 
-    --- Quadratic Harmonic Check O(n^2) ---
-    Sample size: 15000 frequencies
-    Total operations executed: 225000000
-    Physical execution time: 68.086641 seconds
-    Report Completed.
-    """
+--- Quadratic Harmonic Check O(n²) ---
+Sample size: 15000 frequencies
+Total operations executed: 225000000
+Physical execution time: 68.086641 seconds
+Report Completed.
+"""
