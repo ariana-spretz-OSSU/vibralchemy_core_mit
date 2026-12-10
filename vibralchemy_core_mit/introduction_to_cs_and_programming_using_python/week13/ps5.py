@@ -69,8 +69,10 @@ def img_to_pix(filename):
                  in form (R,G,B) such as [(0,0,0),(255,255,255),(38,29,58)...] for RGB image
                  in form L such as [60,66,72...] for BW image
     """
-    pass
-
+    im = Image.open(filename)
+    pixels_list = list(im.get_flattened_data())
+    
+    return pixels_list
 
 def pix_to_img(pixels_list, size, mode):
     """
@@ -88,7 +90,9 @@ def pix_to_img(pixels_list, size, mode):
     returns:
         img: Image object made from list of pixels
     """
-    pass
+    new_img = Image.new(mode, size)
+    new_img.putdata(pixels_list)
+    return new_img
 
 
 def filter(pixels_list, color):
@@ -100,7 +104,9 @@ def filter(pixels_list, color):
     returns: list of pixels in same format as earlier functions,
     transformed by matrix multiplication
     """
-    pass
+    matrix = make_matrix(color)
+    result = matrix_multiply(pixels_list, matrix)
+    return [(int(p[0]), int(p[1]), int(p[2])) for p in result]
 
 
 def extract_end_bits(num_end_bits, pixel):
@@ -133,7 +139,12 @@ def extract_end_bits(num_end_bits, pixel):
     Returns:
         The num_end_bits of pixel, as an integer (BW) or tuple of integers (RGB).
     """
-    pass
+    divisor = 2 ** num_end_bits
+    
+    if isinstance(pixel, int):
+        return pixel % divisor
+    
+    return tuple(canal % divisor for canal in pixel)
 
 
 def reveal_bw_image(filename):
@@ -144,7 +155,15 @@ def reveal_bw_image(filename):
     Returns:
         result: an Image object containing the hidden image
     """
-    pass
+    img = Image.open(filename)
+    pixels = list(img.get_flattened_data())
+    
+    revealed_pixels = [extract_end_bits(1, p) * 255 for p in pixels]
+    
+    result = Image.new('L', img.size)
+    result.putdata(revealed_pixels)
+
+    return result
 
 
 def reveal_color_image(filename):
@@ -155,7 +174,18 @@ def reveal_color_image(filename):
     Returns:
         result: an Image object containing the hidden image
     """
-    pass
+    img = Image.open(filename)
+    pixels = list(img.get_flattened_data())
+
+    revealed_pixels = []
+    for p in pixels:
+        lsb_tuple = extract_end_bits(3, p)
+        scaled_pixel = tuple((canal * 255) // 7 for canal in lsb_tuple)
+        revealed_pixels.append(scaled_pixel)
+
+    result = Image.new('RGB', img.size)
+    result.putdata(revealed_pixels)
+    return result
 
 
 def reveal_image(filename):
@@ -188,7 +218,7 @@ def draw_kerb(filename, kerb):
         Saves output image to "filename_kerb.xxx"
     """
     im = Image.open(filename)
-    font = ImageFont.truetype("noto-sans-mono.ttf", 40)
+    font = ImageFont.truetype("noto-sans-mono.ttf", 24)
     draw = ImageDraw.Draw(im)
     draw.text((0, 0), kerb, "white", font=font)
     idx = filename.find(".")
@@ -202,25 +232,43 @@ def main():
 
     # Uncomment the following lines to test part 1
 
-    #im = Image.open('image_15.png')
-    #width, height = im.size
-    #pixels = img_to_pix('image_15.png')
+    im = Image.open('image_15.png')
+    width, height = im.size
+    pixels = img_to_pix('image_15.png')
 
-    #non_filtered_pixels = filter(pixels,'none')
-    #im = pix_to_img(non_filtered_pixels, (width, height), 'RGB')
-    # im.show()
+    non_filtered_pixels = filter(pixels,'none')
+    im = pix_to_img(non_filtered_pixels, (width, height), 'RGB')
+    im.show()
 
-    #red_filtered_pixels = filter(pixels,'red')
-    #im2 = pix_to_img(red_filtered_pixels,(width,height), 'RGB')
-    # im2.show()
+    red_filtered_pixels = filter(pixels,'red')
+    im2 = pix_to_img(red_filtered_pixels,(width,height), 'RGB')
+    im2.show()
 
     # Uncomment the following lines to test part 2
-    #im = reveal_image('hidden1.bmp')
-    # im.show()
+    im = reveal_image('hidden1.bmp')
+    im.show()
 
     #im2 = reveal_image('hidden2.bmp')
-    # im2.show()
+    im2.show()
     
 
 if __name__ == '__main__':
+    im = Image.open("image_15.png")
+    size = im.size
+    mode = im.mode
+    pixels_list = img_to_pix("image_15.png") 
+    filtered_pixels = filter(pixels_list, "red")
+    filtered_image = pix_to_img(filtered_pixels, size, mode)
+    filtered_image.save("modified_image.png")
+    draw_kerb("modified_image.png", "Ariana Spretz")
+
+    hidden_image = reveal_bw_image("hidden1.bmp")
+    hidden_image.save("revealed_bw.bmp")
+    draw_kerb("revealed_bw.bmp", "Ariana Spretz")
+
+    revealed_color_image = reveal_color_image("hidden2.bmp")
+    revealed_color_image.save("revealed_color.bmp")
+    draw_kerb("revealed_color.bmp", "Ariana Spretz")
+    
     main()
+

@@ -3,8 +3,7 @@ Design a recursive function that takes a complex nested list of YouTube SEO cont
 (with sublists inside) and automatically flattens and cleans it into a single, 
 clean linear array. Map your lab in Git.
 """
-def flatten_and_clean_tags(nested_tags):
-   def clean_single_tag(raw_tag):
+def clean_single_tag(raw_tag):
     raw_str_tag = str(raw_tag)
     strip_str = raw_str_tag.strip()
     cleaned_string = strip_str.lower()
@@ -36,8 +35,6 @@ def run_seo_tag_cleaner():
     print(f'List of cleaned SEO tags: {tags} after cleaning.')
 
 run_seo_tag_cleaner()
-
-
 
 
 """

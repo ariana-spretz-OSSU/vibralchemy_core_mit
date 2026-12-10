@@ -42,7 +42,7 @@ for i in range(0, 30):
     exponential.append(1.5**i)
 
 # #### Plotting one line
-# plt.plot(nVals, linear)
+#plt.plot(nVals, linear)
 
 
 # ##### order of data points matters
@@ -51,7 +51,7 @@ testValues =  [0,25,9,36,225,4,1,16,625,400,49,441,484,529,81,64,576,100,144,121
 ## plot connects the points
 # plt.plot(testSamples, testValues)
 ## scatter plot does not connect the points
-# plt.scatter(testSamples, testValues)
+#plt.scatter(testSamples, testValues)
 
 # ##### Plotting many lines
 # plt.plot(nVals, linear)
