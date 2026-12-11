@@ -25,7 +25,7 @@ class VideoSolfeggio(object):
             return self.__frequency
             
     def set_duration(self, new_duration):
-        if  new_duration < 0:
+        if new_duration < 0:
             raise ValueError('The duration is out of range.')
         else:
             self.__duration = new_duration
@@ -44,12 +44,13 @@ def run_oop_simulation():
     print(Video_01)
     Video_01.set_frequency(528)
     Video_01.get_frequency()
-    print(Video_01)        
+            
     try:
         Video_01.set_frequency(-444)
     except ValueError as err:
         print(f'Set frequency Error: {err}')
-            
+    finally:
+        print(Video_01)       
 run_oop_simulation()
 
 """
@@ -59,4 +60,5 @@ Duration: 60
 Title: Miracle Tone
 Frequency: 528
 Duration: 60
-Set frequency Error: The frequency is out of range."""
+Set frequency Error: The frequency is out of range.
+"""
