@@ -1,5 +1,4 @@
-"""
-Write a script that processes YouTube SEO title strings. 
+"""Write a script that processes YouTube SEO title strings. 
 The program iterates through the string to clean up unnecessary spaces, 
 manually counts characters, and uses simple guessing logic 
 to validate whether it contains keywords.
@@ -40,8 +39,7 @@ if sentence in SEO_titles:
 else:
     print("SEO is not correct.")
 
-"""
-Output example:
+"""Output example:
 Enter a YouTube SEO title:       mediTation   muSic  
 meditation   music
 ['meditation', 'music']

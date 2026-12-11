@@ -11,8 +11,7 @@
 verb = input("Enter a verb: ")
 print(f"I can {verb} better than you.")
 print((verb + " ") * 4 + verb)
-"""
-Output:
+"""Output:
 Enter a verb: cook
 I can cook better than you.
 cook cook cook cook cook
@@ -33,8 +32,7 @@ if guess == secret:
 else:
     print(False)
 
-"""
-Output:
+"""Output:
 Enter your guess: 18
 False
 """
@@ -150,8 +148,7 @@ elif guess > secret:
 else:
     print(f"{guess} is the same as the secret number.")
 
-"""
-Output:
+"""Output:
 Enter your guess: 24
 24 is too low.
 """
@@ -226,25 +223,21 @@ print(answer)
 #     print("interesting")
 
 # What does it print when a = 6 and b = "6"
-"""
-Output:
+"""Output:
 int conversion
 int and str conversion
 """
 # What does it print when a = "1" and b = 1
-"""
-Output:
+"""Output:
 interesting
 """
 # What does it print when a = 3 and b = 3
-"""
-Output:
+"""Output:
 int conversion
 interesting
 """
 # What does it print when a = "1" and b = "1"
-"""
-Output:
+"""Output:
 interesting
 """
 #########################################

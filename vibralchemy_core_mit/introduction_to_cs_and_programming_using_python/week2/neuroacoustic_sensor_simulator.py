@@ -1,5 +1,4 @@
-"""
-Design a simulator for Vibralchemy neuro-acoustic sensor. 
+"""Design a simulator for Vibralchemy neuro-acoustic sensor. 
 The program requests a frequency input via the console: 
 if it is less than 4Hz, it prints "Delta Waves"; 
 if it is between 4 and 7Hz, it prints "Theta Waves"; 
@@ -19,8 +18,7 @@ elif frequency >= 4.0 and frequency <= 7.0:
 elif frequency > 7.0:
     print(f"{frequency} Hz:Active State")
 
-"""
-Output example:
+"""Output example:
 Enter a frequency number: 5
 5.0 Hz: Theta Waves
 """

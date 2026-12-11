@@ -9,8 +9,7 @@
 #     x += 0.022 # increment
 #     print(x)      # check this value for floating point error
 # your code here
-"""
-Output:
+"""Output:
 0.022
 0.044
 0.066
@@ -59,8 +58,7 @@ for i in range(count):
         break
 print(f"Number of times until you start to get a floating point error: { i + 1 }")
 
-"""
-Output:
+"""Output:
 Number of times until you start to get a floating point error: 5
 """
 #################################################

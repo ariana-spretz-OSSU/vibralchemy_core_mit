@@ -83,8 +83,7 @@ elif guess == secret_number:
 else:
     print('')
 
-"""
-Output:
+"""Output:
 Guess the secret number: 4
 4
 """
@@ -103,8 +102,7 @@ elif guess == secret_number:
 else:
     print('Secret number not found.')
     
-"""
-Output:
+"""Output:
 Guess the secret number: 56
 Secret number not found.
 """

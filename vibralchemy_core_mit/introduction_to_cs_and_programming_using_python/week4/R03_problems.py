@@ -17,8 +17,7 @@ while abs(guess**4 - ans) >= epsilon:
         high = guess
     guess = (high + low)/2.0
 print(f'{str(guess)} is close to forth root of {str(ans)}')
-"""
-Output:
+"""Output:
 Using bisection search calculate the forth root of: 40
 low = 0 high = 40.0 guess = 20.0
 low = 0 high = 20.0 guess = 10.0
@@ -67,8 +66,7 @@ def is_perfect_number(n):
         return False
 is_perfect_number(6)
 is_perfect_number(36)
-"""
-Output:
+"""Output:
 True
 False
 """
@@ -96,8 +94,7 @@ else:
 
 print('num_guesses =', num_guesses)
 
-"""
-Output:
+"""Output:
 Using approximation algorithm to calculate the forth root of: 16
 1.9999999999998905 is close to forth root of 16.0
 """

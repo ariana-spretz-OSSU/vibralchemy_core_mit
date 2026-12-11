@@ -1,5 +1,4 @@
-"""
-MIT 6.0001 - Finger Exercise 1 (Enhanced with user input)
+"""MIT 6.0001 - Finger Exercise 1 (Enhanced with user input)
 
 Assume 3 variables are already defined for you: 
 a, b, and c. Create a variable called total that adds a and b then multiplies the result by c.
@@ -17,8 +16,7 @@ total = (a + b) * c
 # Output result
 print(total)
 
-""" 
-Output example:
+"""Output example:
 Enter a number for a: 56
 Enter a number for b: 78
 Enter a number for c: 45

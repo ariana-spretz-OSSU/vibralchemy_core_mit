@@ -42,38 +42,38 @@ for i in range(0, 30):
     exponential.append(1.5**i)
 
 # #### Plotting one line
-#plt.plot(nVals, linear)
+plt.plot(nVals, linear)
 
 
 # ##### order of data points matters
 testSamples = [0,5,3,6,15,2,1,4,25,20,7,21,22,23,9,8,24,10,12,11]
 testValues =  [0,25,9,36,225,4,1,16,625,400,49,441,484,529,81,64,576,100,144,121]
 ## plot connects the points
-# plt.plot(testSamples, testValues)
+plt.plot(testSamples, testValues)
 ## scatter plot does not connect the points
-#plt.scatter(testSamples, testValues)
+plt.scatter(testSamples, testValues)
 
 # ##### Plotting many lines
-# plt.plot(nVals, linear)
-# plt.plot(nVals, quadratic)
-# plt.plot(nVals, cubic)
-# plt.plot(nVals, exponential)
+plt.plot(nVals, linear)
+plt.plot(nVals, quadratic)
+plt.plot(nVals, cubic)
+plt.plot(nVals, exponential)
 
 
 # ###### Plotting two lines on one plot
-# plt.figure('expo')
-# plt.plot(nVals, exponential)
-# plt.figure('lin')
-# plt.plot(nVals, linear)
-# plt.figure('quad')
-# plt.plot(nVals, quadratic)
-# plt.figure('cube')
-# plt.plot(nVals, cubic)
-# newExpo = []
-# for i in range(30):
-#     newExpo.append(1.6**i)
-# plt.figure('expo')
-# plt.plot(nVals, newExpo)
+plt.figure('expo')
+plt.plot(nVals, exponential)
+plt.figure('lin')
+plt.plot(nVals, linear)
+plt.figure('quad')
+plt.plot(nVals, quadratic)
+plt.figure('cube')
+plt.plot(nVals, cubic)
+newExpo = []
+for i in range(30):
+    newExpo.append(1.6**i)
+plt.figure('expo')
+plt.plot(nVals, newExpo)
 
 
 ################
@@ -82,23 +82,23 @@ testValues =  [0,25,9,36,225,4,1,16,625,400,49,441,484,529,81,64,576,100,144,121
 ###### Plotting temperatures and changing xaxis
 months = range(1, 13, 1)
 temps = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, temps)
+plt.plot(months, temps)
 
 # # ## Add axes, labels, and a title
-# plt.title('Ave. Temperature in Boston')
-# plt.xlabel('Month')
-# plt.ylabel('Degrees F')
+plt.title('Ave. Temperature in Boston')
+plt.xlabel('Month')
+plt.ylabel('Degrees F')
 
 # # #### Start axis at 1 to 12
-# plt.xlim(1, 12)
+plt.xlim(1, 12)
 # # ### Change x axes labels
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12))
 # # #### Change x axes labels to custom labels
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#             ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+            ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 # # #### add/remove grid lines
-# plt.grid()
+plt.grid()
 
 
 ###################################
@@ -106,129 +106,129 @@ temps = [28,32,39,48,59,68,75,73,66,54,45,34]
 ###################################
 
 ###### Plotting multiple lines with labels
-# months = range(1, 13, 1)
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, boston, label = 'Boston')
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.plot(months, phoenix, label = 'Phoenix')
-# # Add labels and title
-# plt.title('Ave. Temperatures')
-# plt.xlabel('Month')
-# plt.ylabel('Degrees F')
+months = range(1, 13, 1)
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.plot(months, boston, label = 'Boston')
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.plot(months, phoenix, label = 'Phoenix')
+# Add labels and title
+plt.title('Ave. Temperatures')
+plt.xlabel('Month')
+plt.ylabel('Degrees F')
 # # Change x axis labels to custom labels
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
-# plt.legend(loc = 'best', fontsize=20) # position it automatically
+plt.legend(loc = 'best', fontsize=20) # position it automatically
 
 ###### Plotting multiple lines and changing their line style
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, boston, 'b-', label = 'Boston')
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.plot(months, phoenix, 'r--', label = 'Phoenix')
-# msp = [16,19,34,48,59,70,75,73,64,60,37,21]
-# plt.plot(months, msp, 'g-.', label = 'Minneapolis')
-# plt.legend(loc = 'best', fontsize=20)
-# plt.title('Ave. Temperatures')
-# plt.xlabel('Month')
-# plt.ylabel('Degrees F')
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.plot(months, boston, 'b-', label = 'Boston')
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.plot(months, phoenix, 'r--', label = 'Phoenix')
+msp = [16,19,34,48,59,70,75,73,64,60,37,21]
+plt.plot(months, msp, 'g-.', label = 'Minneapolis')
+plt.legend(loc = 'best', fontsize=20)
+plt.title('Ave. Temperatures')
+plt.xlabel('Month')
+plt.ylabel('Degrees F')
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 # # ###### Plotting with keywords (same plot as below)
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, boston, label = 'Boston',\
-#           color = 'b', linestyle = '-')
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.plot(months, phoenix, label = 'Phoenix',\
-#           color = 'r', linestyle = '--')
-# msp = [16,19,34,48,59,70,75,73,64,60,37,21]
-# plt.plot(months, msp, label = 'Minneapolis',\
-#           color = 'g', linestyle = '-.')
-# plt.legend(loc = 'best', fontsize=20)
-# plt.title('Ave. Temperatures')
-# plt.xlabel('Month')
-# plt.ylabel(('Degrees F'))
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.plot(months, boston, label = 'Boston',\
+          color = 'b', linestyle = '-')
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.plot(months, phoenix, label = 'Phoenix',\
+          color = 'r', linestyle = '--')
+msp = [16,19,34,48,59,70,75,73,64,60,37,21]
+plt.plot(months, msp, label = 'Minneapolis',\
+          color = 'g', linestyle = '-.')
+plt.legend(loc = 'best', fontsize=20)
+plt.title('Ave. Temperatures')
+plt.xlabel('Month')
+plt.ylabel(('Degrees F'))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 ###### Plotting with styled markers (same plot as above)
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, boston, '.b-', label = 'Boston')
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.plot(months, phoenix, 'or--', label = 'Phoenix')
-# msp = [16,19,34,48,59,70,75,73,64,60,37,21]
-# plt.plot(months, msp, '*g-.', label = 'Minneapolis')
-# plt.legend(loc = 'best', fontsize=20)
-# plt.title('Ave. Temperatures')
-# plt.xlabel('Month')
-# plt.ylabel(('Degrees F'))
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.plot(months, boston, '.b-', label = 'Boston')
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.plot(months, phoenix, 'or--', label = 'Phoenix')
+msp = [16,19,34,48,59,70,75,73,64,60,37,21]
+plt.plot(months, msp, '*g-.', label = 'Minneapolis')
+plt.legend(loc = 'best', fontsize=20)
+plt.title('Ave. Temperatures')
+plt.xlabel('Month')
+plt.ylabel(('Degrees F'))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 ###### Plotting with keywords, change width
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.plot(months, boston, label = 'Boston',\
-#           color = 'b', linestyle = '-', linewidth = 2)
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.plot(months, phoenix, label = 'Phoenix',\
-#           color = 'r', linestyle = '--', linewidth = 10)
-# msp = [16,19,34,48,59,70,75,73,64,60,37,21]
-# plt.plot(months, msp, label = 'Minneapolis',\
-#           color = 'g', linestyle = '-.', linewidth = 20)
-# plt.legend(loc = 'best', fontsize=20)
-# plt.title('Ave. Temperatures')
-# plt.xlabel('Month')
-# plt.ylabel(('Degrees F'))
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.plot(months, boston, label = 'Boston',\
+          color = 'b', linestyle = '-', linewidth = 2)
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.plot(months, phoenix, label = 'Phoenix',\
+          color = 'r', linestyle = '--', linewidth = 10)
+msp = [16,19,34,48,59,70,75,73,64,60,37,21]
+plt.plot(months, msp, label = 'Minneapolis',\
+          color = 'g', linestyle = '-.', linewidth = 20)
+plt.legend(loc = 'best', fontsize=20)
+plt.title('Ave. Temperatures')
+plt.xlabel('Month')
+plt.ylabel(('Degrees F'))
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 ###### Using subplots
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.subplot(2,1,1)
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.subplot(2,1,1)
 # # plt.ylim(0, 100)
-# plt.plot(months, boston, 'b-')
-# plt.ylabel('Degrees F')
-# plt.title('Boston vs. Phoenix')
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.subplot(2,1,2)
+plt.plot(months, boston, 'b-')
+plt.ylabel('Degrees F')
+plt.title('Boston vs. Phoenix')
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.subplot(2,1,2)
 # # plt.ylim(0, 100)
-# plt.plot(months, phoenix, 'r--')
-# plt.ylabel('Degrees F')
-# plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
-#           ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
+plt.plot(months, phoenix, 'r--')
+plt.ylabel('Degrees F')
+plt.xticks((1,2,3,4,5,6,7,8,9,10,11,12),
+          ('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'))
 
 ###### Using subplots
-# months = range(1, 13, 1)           
-# boston = [28,32,39,48,59,68,75,73,66,54,45,34]
-# plt.subplot(2,2,1)
-# plt.ylim(0, 100)
-# plt.plot(months, boston, 'b-')
-# plt.ylabel('Degrees F')
-# plt.title('Boston')
-# plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
+months = range(1, 13, 1)           
+boston = [28,32,39,48,59,68,75,73,66,54,45,34]
+plt.subplot(2,2,1)
+plt.ylim(0, 100)
+plt.plot(months, boston, 'b-')
+plt.ylabel('Degrees F')
+plt.title('Boston')
+plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
 
-# phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
-# plt.subplot(2,2,2)
-# plt.ylim(0, 100)
-# plt.plot(months, phoenix, 'r--')
-# plt.title('Phoenix')
-# plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
+phoenix = [54,57,61,68,77,86,91,90,84,73,61,54]
+plt.subplot(2,2,2)
+plt.ylim(0, 100)
+plt.plot(months, phoenix, 'r--')
+plt.title('Phoenix')
+plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
 
-# msp = [16,19,34,48,59,70,75,73,64,60,37,21]
-# plt.subplot(2,2,3)
-# plt.ylim(0, 100)
-# plt.plot(months, msp, 'g-.')
-# plt.ylabel('Degrees F')
-# plt.title('Minneapolis')
-# plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
+msp = [16,19,34,48,59,70,75,73,64,60,37,21]
+plt.subplot(2,2,3)
+plt.ylim(0, 100)
+plt.plot(months, msp, 'g-.')
+plt.ylabel('Degrees F')
+plt.title('Minneapolis')
+plt.xticks((1,3,5,7,9,11),('Jan','Mar','May','Jul','Sep','Nov'))
 
 ####################################
 ## US Population Example 
@@ -248,15 +248,15 @@ def getUSPop(fileName):
         pops.append(int(line[1]))
     return dates, pops
 
-# dates, pops = getUSPop('lec25_USPopulation.txt')
-# plt.plot(dates, pops)
-# plt.title('Population in What Is Now U.S.\n' +\
-#           '(Native Am. Excluded Before 1860)')
-# plt.xlabel('Year')
-# plt.ylabel('Population')
+dates, pops = getUSPop('lec25_USPopulation.txt')
+plt.plot(dates, pops)
+plt.title('Population in What Is Now U.S.\n' +\
+          '(Native Am. Excluded Before 1860)')
+plt.xlabel('Year')
+plt.ylabel('Population')
 
 ####### Change the scale to semilog
-# plt.semilogy()   
+plt.semilogy()   
 
 
 ####################################
@@ -281,24 +281,24 @@ pops = getCountryPops('lec25_countryPops.txt')
 
 
 # ## Plot populations 
-# plt.plot(pops)
-# plt.title('Population Size of Countries July 2017')
-# plt.ylabel('Population')
-# plt.xlabel('Country Rank Based on Size')
-# plt.semilogy()
+plt.plot(pops)
+plt.title('Population Size of Countries July 2017')
+plt.ylabel('Population')
+plt.xlabel('Country Rank Based on Size')
+plt.semilogy()
 
 # ## Investigate the first digits
 pops = getCountryPops('lec25_countryPops.txt')
 firstDigits = []
 for p in pops:
     firstDigits.append(int(str(p)[0]))
-# print(firstDigits)    
+print(firstDigits)    
 
 ### Plot the fist digits, as found in order in the file
-# plt.plot(firstDigits)
+plt.plot(firstDigits)
 
 ### Plot the histogram to show Benford's law
-# plt.hist(firstDigits, bins = 9)
+plt.hist(firstDigits, bins = 9)
 
 
 ####################################
@@ -349,7 +349,7 @@ def getAverageTemps():
     plt.xticks(xPts, cityLabels)
 
 ## print average temperatures for all cities (and plot them)
-# getAverageTemps()
+getAverageTemps()
 
 def getAvgTempForYear(tem, dat, y):
     yearlyTemps = []
@@ -363,10 +363,10 @@ temps,dates = getTempsForCity('SEATTLE')
 ## zip makes tuples of (0th elem from temps and 0th from dates)
 ##                     (1st from temps and 1st from dates)
 ##                     (ith from temps and ith from dates), etc.
-# print(list(zip(temps, dates)))
+print(list(zip(temps, dates)))
 
 ## average temperatures for one year
-# print(getAvgTempForYear(temps, dates, '1961'))
+print(getAvgTempForYear(temps, dates, '1961'))
 
             
 ##### plot average temperatures for a few different cities
@@ -505,7 +505,7 @@ if False:
                 plt.ylabel(('Number of days'))
                 plt.bar(temps, ans, color = 'red', label = y)
        
-        #plt.title('Temperature Distribution: ' + c)
+        plt.title('Temperature Distribution: ' + c)
         plt.legend(loc = 'best')
 
     

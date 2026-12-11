@@ -1,5 +1,4 @@
-"""
-Program that automates a mathematical volume ladder for audio mixes simulator.
+"""Program that automates a mathematical volume ladder for audio mixes simulator.
 
 Exercise: Write a while loop that starts at a volume of 100 and decrements by 5 at each step, stopping strictly when it reaches zero.
 """
@@ -10,8 +9,7 @@ while volume and volume > 0:
     volume -= 5
     print("Volume now is:", volume)
 
-"""
-Output example:
+"""Output example:
 The starting volume is: 100
 Volume now is: 95
 Volume now is: 90

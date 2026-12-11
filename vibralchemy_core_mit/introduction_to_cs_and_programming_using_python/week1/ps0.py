@@ -22,10 +22,9 @@ print(z)
 k = np.log2(x)
 print(k)
 
-''' 
-Output example:
+"""Output example:
 Please, enter a number: 5
 Please, enter a number: 6
 15625
 2.321928094887362
-'''
+"""

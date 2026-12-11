@@ -8,8 +8,7 @@ name = input("Enter your name: ")
 l = len(name) - 5
 print("The length of your name minus 5 is:", l)
 
-"""
-Output:
+"""Output:
 Enter your name: Ariana
 The length of your name minus 5 is: 1
 """
@@ -27,8 +26,7 @@ new_string = test_string[:n] + test_string[n+1:]
 print("Old string:", test_string)
 print("New string:", new_string)
 
-"""
-Output:
+"""Output:
 Old string: We want to remove the nth character from this string
 New string: We want o remove the nth character from this string
 """
@@ -46,8 +44,7 @@ if len(my_string) > 10 or len(my_string) < 5:
 else:
     print("False")
     
-"""
-Output: 
+"""Output: 
 True
 """
 
@@ -68,8 +65,7 @@ for i in my_string:
         
 print("The number of 'e's in the string is:", count)
 
-"""
-Output:
+"""Output:
 The number of 'e's in the string is: 5
 """
 
