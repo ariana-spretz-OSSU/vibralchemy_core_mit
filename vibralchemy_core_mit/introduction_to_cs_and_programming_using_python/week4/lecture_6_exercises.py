@@ -31,7 +31,7 @@ while abs(guess**2 - x) >= epsilon:
     guess = (high + low)/2.0
 print(f'{str(guess)} is close to square root of {str(x)}')
 
-"""OUtput:
+""" OUtput:
 low = 0 high = 1 guess = 0.5
 low = 0.5 high = 1 guess = 0.75
 low = 0.5 high = 0.75 guess = 0.625
@@ -58,8 +58,7 @@ while abs(guess**3 - cube) >= epsilon:
     guess = (high + low)/2.0
 print(f'{str(guess)} is close to cube root of {str(cube)}')
 
-"""
-Output:
+""" Output:
 low = 0 high = 27 guess = 13.5
 low = 0 high = 13.5 guess = 6.75
 low = 0 high = 6.75 guess = 3.375

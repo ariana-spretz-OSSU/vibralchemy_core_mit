@@ -24,8 +24,7 @@ print(make_ordered_list(6)) # Output: [0, 1, 2, 3, 4, 5, 6]
 #####################################################
 ############ YOU TRY IT ###############
 def remove_elem(L, e):
-    """
-    L is a list
+    """ L is a list
     Returns a new list with elements in the same order as L
     but without any elements equal to e.
     """

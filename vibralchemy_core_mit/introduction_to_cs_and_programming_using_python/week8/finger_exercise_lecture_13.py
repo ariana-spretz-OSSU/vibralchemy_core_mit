@@ -1,6 +1,5 @@
 def sum_str_lengths(L):
-    """
-    L is a non-empty list containing either: 
+    """ L is a non-empty list containing either: 
     * string elements or 
     * a non-empty sublist of string elements 
     Returns the sum of the length of all strings in L and 

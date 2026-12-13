@@ -32,8 +32,7 @@ print(new_list) # Output: [0.5, 1.0, 17.5, 5.0, 2.5, 4.0, 4.5, 11.5]
 # [1, 3, 5, 7, 20, 9, 11, 0, 2, 20, 4, 6, 8, 10, 20, 8, 9, 0, 4, 20, 3, 0]
 
 def insert_element_list1(lst, x, n):
-    """
-    Parameters:
+    """ Parameters:
     lst: input list
     x: element to insert
     n: x will be inserted after every nth element
@@ -62,8 +61,7 @@ print(insert_element_list1(nums, x, n)) # Output: [1, 3, 5, 7, 20, 9, 11, 0, 2, 
 # [[10, 10.11, 10.12], [4.9, 5, 5.3], [2.2, 2.4, 2.6]]
 
 def sort_list_of_lists(lst):
-    """
-    Parameters:
+    """ Parameters:
     lst: input list
     n: index to sort by
     Returns: the sorted list 
@@ -88,8 +86,7 @@ print(sort_list_of_lists(items)) # Output: [[10, 10.11, 10.12], [4.9, 5, 5.3], [
 # [[10, 10.11, 10.12], [4.9, 5, 5.3], [2.2, 2.4, 2.6]]
 
 def sort_list_of_lists(lst):
-    """
-    Parameters:
+    """ Parameters:
     lst: input list
     n: index to sort by
     Returns: the sorted list 
@@ -117,8 +114,7 @@ print(sort_list_of_lists(items)) # Output: [[10.12, 10.11, 10], [5.3, 5, 4.9], [
 # Split the list into equal size 5
 # [[12, 45, 23, 67, 78], [90, 45, 32, 100, 76], [38, 62, 73, 29, 83]]
 def split_list(lst, n):
-    """
-    Parameters:
+    """ Parameters:
     lst: input list
     n: size of chunks
     Returns: new split list 

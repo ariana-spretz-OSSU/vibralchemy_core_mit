@@ -42,3 +42,5 @@ Output:
 List of dirty SEO tags: ['  528Hz ', ['COSMIC HEALING', '  miracle tone  ', [' theta waves ', 'DEEP SLEEP', '   ']], '432Hz', ['  Pythagorean Tuning', ['alpha waves', ['  crown chakra  ', '963Hz']]], '  meditation music  '] before cleaning.
 List of cleaned SEO tags: ['528hz', 'cosmic healing', 'miracle tone', 'theta waves', 'deep sleep', '432hz', 'pythagorean tuning', 'alpha waves', 'crown chakra', '963hz', 'meditation music'] after cleaning.
 """
+
+# docs: add PEP 257 docstrings to audio filter functions

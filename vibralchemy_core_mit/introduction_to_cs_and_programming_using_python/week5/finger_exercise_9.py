@@ -1,8 +1,7 @@
-"""Implement the function that meets the specification below:"""
+""" Implement the function that meets the specification below:"""
  
 def dot_product(tA, tB):
-    """
-    tA: a tuple of numbers
+    """ tA: a tuple of numbers
     tB: a tuple of numbers of the same length as tA
     Assumes tA and tB are the same length.
     Returns a tuple where the: 

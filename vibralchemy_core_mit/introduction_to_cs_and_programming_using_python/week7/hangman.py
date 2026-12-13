@@ -13,8 +13,7 @@ import string
 WORDLIST_FILENAME = "words.txt"
 
 def load_words():
-    """
-    returns: list, a list of valid words. Words are strings of lowercase letters.
+    """ returns: list, a list of valid words. Words are strings of lowercase letters.
 
     Depending on the size of the word list, this function may
     take a while to finish.
@@ -30,8 +29,7 @@ def load_words():
     return wordlist
 
 def choose_word(wordlist):
-    """
-    wordlist (list): list of words (strings)
+    """ wordlist (list): list of words (strings)
 
     returns: a word from wordlist at random
     """
@@ -46,8 +44,7 @@ def choose_word(wordlist):
 wordlist = load_words()
 
 def has_player_won(secret_word, letters_guessed):
-    """
-    secret_word: string, the lowercase word the user is guessing
+    """ secret_word: string, the lowercase word the user is guessing
     letters_guessed: list (of lowercase letters), the letters that have been
         guessed so far
 
@@ -61,8 +58,7 @@ def has_player_won(secret_word, letters_guessed):
 
 
 def get_word_progress(secret_word, letters_guessed):
-    """
-    secret_word: string, the lowercase word the user is guessing
+    """ secret_word: string, the lowercase word the user is guessing
     letters_guessed: list (of lowercase letters), the letters that have been
         guessed so far
 
@@ -80,8 +76,7 @@ def get_word_progress(secret_word, letters_guessed):
 
 
 def get_available_letters(letters_guessed):
-    """
-    letters_guessed: list (of lowercase letters), the letters that have been
+    """ letters_guessed: list (of lowercase letters), the letters that have been
         guessed so far
 
     returns: string, comprised of letters that represents which
@@ -96,8 +91,7 @@ def get_available_letters(letters_guessed):
 
 
 def hangman(secret_word, with_help):
-    """
-    secret_word: string, the secret word to guess.
+    """ secret_word: string, the secret word to guess.
     with_help: boolean, this enables help functionality if true.
 
     Starts up an interactive game of Hangman.

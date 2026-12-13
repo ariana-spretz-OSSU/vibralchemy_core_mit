@@ -1,13 +1,14 @@
-"""Implement the function that meets the specification below."""
+""" Implement the function that meets the specification below.
+"""
 def remove_and_sort(Lin, k):
- """ Lin is a list of ints
- k is an int >= 0
- Mutates Lin to remove the first k elements in Lin and
-then sorts the remaining elements in ascending order.
- If you run out of items to remove, Lin is mutated to an empty list.
- Does not return anything.
- """
- for e in L:
+    """ Lin is a list of ints
+    k is an int >= 0
+    Mutates Lin to remove the first k elements in Lin and
+    then sorts the remaining elements in ascending order.
+    If you run out of items to remove, Lin is mutated to an empty list.
+    Does not return anything.
+    """
+    for e in L:
         if L[k] == e:
             L.remove(L[k - 1])
             L.sort()

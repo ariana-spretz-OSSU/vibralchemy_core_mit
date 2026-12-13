@@ -1,10 +1,10 @@
-"""Implement the function that meets the specification below."""
+""" mplement the function that meets the specification below.
+"""
 def count_sqrts(nums_list):
-    """
-    nums_list: a list
+    """ nums_list: a list
     Assumes that nums_list only contains positive numbers and that there are no duplicates.
     Returns how many elements in nums_list are exact squares of elements in the same list, including
-"""
+    """
     sqrt_elems = 0
     for i in range(len(nums_list)):
         if nums_list[i]**2 in nums_list:

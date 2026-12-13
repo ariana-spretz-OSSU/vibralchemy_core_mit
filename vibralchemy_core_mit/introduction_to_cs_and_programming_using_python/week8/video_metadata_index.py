@@ -1,16 +1,16 @@
-"""
-Build the indexed technical database for Vibralchemy. 
+""" Build the indexed technical database for Vibralchemy. 
 Design a master dictionary where each key is a video's unique code (e.g., "Video_07") 
 and its value is a record containing its frequency and SEO tags. Write a defensive function 
 that gracefully catches a KeyError if the user requests a nonexistent code.
 """
-def prompt_video_id():
-    video_id = input('Enter Video ID to search (e.g., Video_01): ')
-    video_id.strip()
-    return video_id
-
 
 def build_video_database():
+    """ A constructor function that creates and returns the master dictionary populated with Vibralchemy 
+    videos.
+
+    Returns:
+        The master dictionary populated with Vibralchemy videos with nested dictionaries.
+    """
     database = {
         "Video_01": {
             "theme": "Miracle Tone – Cosmic Healing Meditation",
@@ -65,7 +65,28 @@ def build_video_database():
     }
     return database
 
+def prompt_video_id():
+    """ Asks the user for the code of the video on screen. And clean the input.
+
+    Returns:
+        str: The input of the user cleaned.
+    """
+    video_id = input('Enter Video ID to search (e.g., Video_01): ')
+    video_id.strip()
+    return video_id
+
 def fetch_video_metadata(database, video_id):
+    """ Receives the database and the clean ID. Tries to access using square brackets `database[video_id]` 
+    inside a `try:` block and returns the found record. If it doesn't exist, catches the `except KeyError:` 
+    block and returns a controlled message letting know that the ID wasn't found in the index.
+    
+    Args:
+        database (dictionary): A dictionary of dictionaries.
+        video_id (str): The string representing the video Id.
+
+    Returns:
+        dictionary: the found record.
+    """
     try:
         video_data = database[video_id] 
         if video_data:
@@ -83,8 +104,31 @@ def fetch_video_metadata(database, video_id):
 
 
 def run_database_lookup():
+    """ Calls `build_video_database()` to load the data into memory, calls `prompt_video_id()` to capture 
+    the query, passes both to `fetch_video_metadata(...)`, and prints the final report in the console.
+
+    Returns:
+        Prints the final report in the console.
+    """
     vibralchemy_db = build_video_database()
     video_id = prompt_video_id()
     fetch_video_metadata(vibralchemy_db, video_id)
 
 run_database_lookup()
+
+""" Output:
+Enter Video ID to search (e.g., Video_01): Video_04
+=== Video_04 ===
+  theme: Dissolve Fear & Anxiety – Divine Grounding Meditation
+  solfeggio_base_hz: 396
+  binaural_left_hz: 396
+  binaural_right_hz: 402
+  chord_notes: G1, G2, D3, G3 (Root Note Sol/G - Cosmic Tuning A=444Hz)
+  nature_soundscape: Crackling Night Campfire
+  bowl_root_note: G (Sol Natural)
+  seo_tags: 396Hz, dissolve fear, grounding meditation, root chakra
+
+  Enter Video ID to search (e.g., Video_01): Video_94
+  The ID: Video_94 was not found in the index.
+  """
+

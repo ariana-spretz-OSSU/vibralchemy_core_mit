@@ -63,8 +63,7 @@ def count_nums_with_sqrt_close_to(n, epsilon):
 
 print(count_nums_with_sqrt_close_to(10, 0.1))
 
-"""
-The number of integers that have a square root within 0.1 of 10 is: 4.
+""" The number of integers that have a square root within 0.1 of 10 is: 4.
 """
 #############################################################
 

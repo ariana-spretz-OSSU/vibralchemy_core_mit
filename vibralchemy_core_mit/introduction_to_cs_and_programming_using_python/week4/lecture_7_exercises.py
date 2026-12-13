@@ -9,13 +9,11 @@ def div_by(n, d):
         return False
 
 div_by(10, 3)
-"""
-Output:
+""" Output:
 True
 """        
 div_by(195, 13)   
-"""
-Output:
+""" Output:
 False
 """
 # For example: 
@@ -39,13 +37,11 @@ def is_palindrome(s):
         else:
             return False
 is_palindrome("hi")
-"""
-Output:
+""" Output:
 False
 """
 is_palindrome("noon")
-"""
-Output:
+""" Output:
 True
 """
 ################################################
@@ -67,18 +63,15 @@ def keep_consonants(word):
     return new_string
 
 keep_consonants("abcd")
-"""
-Output:
+""" Output:
 bcd
 """
 keep_consonants("aaa")
-"""
-Output:
+""" Output:
 " "
 """
 keep_consonants("babas")
-"""
-Output:
+""" Output:
 bbs
 """
 
@@ -102,18 +95,15 @@ def first_to_last_diff(s, c):
         return -1
         
 first_to_last_diff("aaaa", "a")
-"""
-Output: 
+""" Output: 
 3
 """
 first_to_last_diff("abcabcabc", "b")
-"""
-Output: 
+""" Output: 
 6
 """ 
 first_to_last_diff("abcabcabc", "d")
-"""
-Output: 
+""" Output: 
 -1
 """
     

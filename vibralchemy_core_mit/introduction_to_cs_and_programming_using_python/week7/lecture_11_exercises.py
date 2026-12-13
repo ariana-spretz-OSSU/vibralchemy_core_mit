@@ -50,8 +50,7 @@ print('colors2 =', colors2) # Output: colors2 = [['blue', 'green'], ['red', 'yel
 
 for e in colors1:
     print('e =', e) 
-""" 
-Output: blue
+""" Output: blue
 green
 yellow
 orange 

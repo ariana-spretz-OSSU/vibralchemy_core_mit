@@ -1,4 +1,4 @@
-"""Implement the function that meets the specification below:"""
+""" Implement the function that meets the specification below:"""
  
 def all_true(n, Lf):
     """ n is an int

@@ -14,11 +14,10 @@ import math
 
 ### DO NOT MODIFY THIS FUNCTION
 def load_file(filename):
-    """
-    Args:
-        filename: string, name of file to read
-    Returns:
-        string, contains file contents
+    """ Args:
+            filename: string, name of file to read
+        Returns:
+            string, contains file contents
     """
     # print("Loading file %s" % filename)
     inFile = open(filename, 'r')
@@ -31,8 +30,7 @@ def load_file(filename):
 
 ### Problem 0: Prep Data ###
 def text_to_list(input_text):
-    """
-    Args:
+    """ Args:
         input_text: string representation of text from file.
                     assume the string is made of lowercase characters
     Returns:
@@ -44,15 +42,14 @@ def text_to_list(input_text):
 
 ### Problem 1: Get Frequency ###
 def get_frequencies(input_iterable):
-    """
-    Args:
-        input_iterable: a string or a list of strings, all are made of lowercase characters
-    Returns:
-        dictionary that maps string:int where each string
-        is a letter or word in input_iterable and the corresponding int
-        is the frequency of the letter or word in input_iterable
-    Note: 
-        You can assume that the only kinds of white space in the text documents we provide will be new lines or space(s) between words (i.e. there are no tabs)
+    """ Args:
+            input_iterable: a string or a list of strings, all are made of lowercase characters
+        Returns:
+            dictionary that maps string:int where each string
+            is a letter or word in input_iterable and the corresponding int
+            is the frequency of the letter or word in input_iterable
+        Note: 
+            You can assume that the only kinds of white space in the text documents we provide will be new lines or space(s) between words (i.e. there are no tabs)
     """
     new_item = {}
     for e in input_iterable:
@@ -65,13 +62,12 @@ def get_frequencies(input_iterable):
 
 ### Problem 2: Letter Frequencies ###
 def get_letter_frequencies(word):
-    """
-    Args:
-        word: word as a string
-    Returns:
-        dictionary that maps string:int where each string
-        is a letter in word and the corresponding int
-        is the frequency of the letter in word
+    """ Args:
+            word: word as a string
+        Returns:
+            dictionary that maps string:int where each string
+            is a letter in word and the corresponding int
+            is the frequency of the letter in word
     """
     frequency = get_frequencies(word)
     return frequency
@@ -79,8 +75,7 @@ def get_letter_frequencies(word):
 
 ### Problem 3: Similarity ###
 def calculate_similarity_score(freq_dict1, freq_dict2):
-    """
-    The keys of dict1 and dict2 are all lowercase,
+    """ The keys of dict1 and dict2 are all lowercase,
     you will NOT need to worry about case sensitivity.
 
     Args:
@@ -114,12 +109,11 @@ print(calculate_similarity_score(dict1, dict2))
 
 ### Problem 4: Most Frequent Word(s) ###
 def get_most_frequent_words(freq_dict1, freq_dict2):
-    """
-    Args:
-        freq_dict1: frequency dictionary for one text
-        freq_dict2: frequency dictionary for another text
-    Returns:
-        list of the most frequent word(s) in the input dictionaries
+    """ Args:
+            freq_dict1: frequency dictionary for one text
+            freq_dict2: frequency dictionary for another text
+        Returns:
+            list of the most frequent word(s) in the input dictionaries
     """
     word_dict = freq_dict1.copy()
     for k, v in freq_dict2.items():
@@ -139,15 +133,14 @@ def get_most_frequent_words(freq_dict1, freq_dict2):
 
 ### Problem 5: Finding TF-IDF ###
 def get_tf(file_path):
-    """
-    Args:
-        file_path: name of file in the form of a string
-    Returns:
-        a dictionary mapping each word to its TF
+    """ Args:
+            file_path: name of file in the form of a string
+        Returns:
+            a dictionary mapping each word to its TF
 
-    * TF is calculatd as TF(i) = (number times word *i* appears
-        in the document) / (total number of words in the document)
-    * Think about how we can use get_frequencies from earlier
+        * TF is calculatd as TF(i) = (number times word *i* appears
+            in the document) / (total number of words in the document)
+        * Think about how we can use get_frequencies from earlier
     """
     text = load_file(file_path)
     words = text_to_list(text)
@@ -161,16 +154,14 @@ def get_tf(file_path):
     return tf_dict
 
 def get_idf(file_paths):
-    """
-    Args:
-        file_paths: list of names of files, where each file name is a string
-    Returns:
-       a dictionary mapping each word to its IDF
+    """ Args:
+            file_paths: list of names of files, where each file name is a string
+        Returns:
+        a dictionary mapping each word to its IDF
 
-    * IDF is calculated as IDF(i) = log_10(total number of documents / number of
-    documents with word *i* in it), where log_10 is log base 10 and can be called
-    with math.log10()
-
+        * IDF is calculated as IDF(i) = log_10(total number of documents / number of
+        documents with word *i* in it), where log_10 is log base 10 and can be called
+        with math.log10()
     """
     total_docs = len(file_paths)
     doc_counts = {}
@@ -190,8 +181,7 @@ def get_idf(file_paths):
 
 
 def get_tfidf(tf_file_path, idf_file_paths):
-    """
-        Args:
+    """ Args:
             tf_file_path: name of file in the form of a string (used to calculate TF)
             idf_file_paths: list of names of files, where each file name is a string
             (used to calculate IDF)

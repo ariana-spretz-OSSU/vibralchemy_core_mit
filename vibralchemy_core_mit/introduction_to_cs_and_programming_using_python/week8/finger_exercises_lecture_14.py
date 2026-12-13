@@ -1,11 +1,9 @@
-"""
-Question 1 of 2:
+""" Question 1 of 2:
 Implement the function that meets the specification below:
 """
  
 def keys_with_value(aDict, target):
-    """
-    aDict: a dictionary
+    """ aDict: a dictionary
     target: an integer or string
     Assume that keys and values in aDict are integers or strings.
     Returns a sorted list of the keys in aDict with the value target.
@@ -22,13 +20,11 @@ target = 2
 print(keys_with_value(aDict, target)) # Output: the list [1,5] 
 
 
-"""
-Question 2 of 2:
+""" Question 2 of 2:
 Implement the function that meets the specification below:
 """
 def all_positive(d):
-    """
-    d is a dictionary that maps int:list
+    """ d is a dictionary that maps int:list
     Suppose an element in d is a key k mapping to value v (a non-empty list).
     Returns the sorted list of all k whose v elements sums up to a
     positive value.

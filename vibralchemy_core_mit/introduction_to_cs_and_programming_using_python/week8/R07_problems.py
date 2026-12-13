@@ -37,7 +37,6 @@ input_dict = {'item1': 'apple', 'item2': 'apple', 'item3': 'orange'}
 print(check_same_values(input_dict))  # Output: False
 
 
-
 # Problem 3: 
 # Convert a dictionary to a list of lists where each sublist is in the 
 # form [key, value]. Return a sorted version of this list where we sort 

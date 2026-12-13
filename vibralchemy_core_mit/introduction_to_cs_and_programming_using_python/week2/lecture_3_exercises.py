@@ -23,7 +23,7 @@ while where == "right":
         print(":C")
 print("You got out!")
 
-"""Output:
+""" Output:
 Go left or right? right
 Go left or right? right
 Go left or right? right
@@ -42,7 +42,7 @@ You got out!
 # for me in range(4,0,-1):
 #     print("$"*me)
 
-"""Output:
+""" Output:
 1
 2
 3
@@ -72,7 +72,7 @@ for i in range(start, end + 1):
     mysum += i
 print(mysum)
 
-"""Output:
+""" Output:
 12
 """
 ###########################################
@@ -97,7 +97,7 @@ while x >= 1 and x % 5 == 0:
         break
     print(x)
 
-"""Output:
+""" Output:
 Enter a positive number: 55
 55
 50
@@ -130,7 +130,7 @@ for i in range(len(n)):
         break
 print(sum)
 
-"""Output:
+""" Output:
 Enter an integer number: 1989
 27
 """
