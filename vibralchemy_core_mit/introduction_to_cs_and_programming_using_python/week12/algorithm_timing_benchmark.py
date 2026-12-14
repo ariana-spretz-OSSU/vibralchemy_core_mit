@@ -8,9 +8,24 @@ import time
 
 sample_size = 15000
 def generate_frequency_spectrum():
+    """ Generates a random frequency range within the audible spectrum (20 Hz to 20,000 Hz, from deep sub-bass
+    to crystalline treble).
+
+    Returns:
+        list of floats: Random frequencies between 20.0 and 20000.0.
+    """
     return [random.uniform(20.0, 20000.0) for _ in range(sample_size)]
 
 def process_linear_scan(generate_frequency_spectrum):
+    """ Use a single for loop that iterates through the list from start to finish once.
+    On each iteration, increment operations.
+
+    Args:
+        generate_frecuency_spectrum (callable): The random list of frequencies.
+
+    Returns:
+        The result and the total number of operations performed.
+    """
     operations = 0
     for freq in generate_frequency_spectrum:    
         new_freq = freq * 0.9818
@@ -22,6 +37,16 @@ def process_linear_scan(generate_frequency_spectrum):
 #print(process_linear_scan(generate_frequency_spectrum))    
     
 def process_quadratic_pairs(generate_frequency_spectrum): 
+    """ Use two nested for loops (one for loop inside another iterating over the same list, as if comparing 
+    each audio sample against every other sample to check for interference).
+    Inside the innermost loop, increment operations.
+    
+    Args:
+        generate_frecuency_spectrum (callable): The random list of frequencies.
+
+    ReturnS:
+        The result and the total number of operations performed.
+    """
     operations = 0
     for freq_a in generate_frequency_spectrum:
         for freq_b in generate_frequency_spectrum:
@@ -35,6 +60,11 @@ def process_quadratic_pairs(generate_frequency_spectrum):
 
 
 def run_hardware_benchmark():
+    """ Orchestrator function that uses Python's built-in time module to time both engines with high precision.
+    
+    Returns:
+        str: Print a comparison in the console showing the resullts for both algorithms.
+    """
     spectrum = generate_frequency_spectrum()
 
     start_time = time.perf_counter()
@@ -79,4 +109,3 @@ Physical execution time: 68.086641 seconds
 Report Completed.
 """
 
-# docs: add PEP 257 docstrings from week3 to week11 functions
