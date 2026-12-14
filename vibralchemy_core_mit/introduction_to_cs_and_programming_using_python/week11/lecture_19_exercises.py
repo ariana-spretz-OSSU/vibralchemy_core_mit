@@ -20,7 +20,8 @@ def make_animals(L1, L2):
         L1 and L2 have the same length
     Creates a list of Animals the same length as L1 and L2.
     An animal object at index i has the age and name
-    corresponding to the same index in L1 and L2, respectively. """
+    corresponding to the same index in L1 and L2, respectively. 
+    """
     L = []
     for i in range(len(L1)):
         age = L1[i]
@@ -37,8 +38,7 @@ print(animals)     # note this prints a list of animal objects
 for i in animals:  # this prints the indivdual animals
     print(i)
 
-"""
-Output:
+""" Output:
 [<__main__.Animal object at 0x7f76ee462990>, <__main__.Animal object at 0x7f76ee479a10>, <__main__.Animal object at 0x7f76ee491e10>]
 animal:blobfish:2
 animal:crazyant:5
@@ -64,13 +64,16 @@ class Animal(object):
 
 
 class Rabbit(Animal):
-    """ A subclass of Animal """
+    """ A subclass of Animal 
+    """
     def speak(self):
-        """ prints the string meep to the console """
+        """ prints the string meep to the console 
+        """
         print("meep")
 
     def __str__(self):
-        """ Repr as "rabbit", a colon, self's name, a colon, self's age """
+        """ Repr as "rabbit", a colon, self's name, a colon, self's age 
+        """
         return "rabbit: " + str(self.name) + ": " + str(self.age)
    
 r = Rabbit(5)
@@ -79,8 +82,7 @@ r.speak()
 r.set_name('fluffy')
 print(r)
 
-"""
-Output:
+""" Output:
 rabbit: None: 5
 meep
 rabbit: fluffy: 5
@@ -130,7 +132,8 @@ class Person(Animal):
 def make_pets(d):
     """ d is a dict mapping a Person obj to a Cat obj
     Prints, on each line, the name of a person, 
-    a colon, and the name of that person's cat """
+    a colon, and the name of that person's cat 
+    """
     for p, c in d.items():   
         print(f'{p.get_name()}:{c.get_name()}')
 
@@ -144,8 +147,8 @@ c2.set_name("fluffsphere")
 
 d = {p1:c1, p2:c2}
 make_pets(d)  
-"""
-Output: 
+
+""" Output: 
 ana:furball
 james:fluffsphere
 """
@@ -249,7 +252,8 @@ def counts(L):
     Returns a tuple of a count of:
       * how many Person objects are in L
       * how many Employee objects are in L 
-      * the number of unique names among Employee and Person objects """
+      * the number of unique names among Employee and Person objects 
+      """
     person_count = 0
     employee_count = 0
     unique_names = []

@@ -1,9 +1,7 @@
-"""
-Implement the function that meets the specification below:
+""" Implement the function that meets the specification below:
 """
 def flatten(L):
-    """ 
-    L: a list 
+    """ L: a list 
     Returns a copy of L, which is a flattened version of L 
     """
     if len(L) == 0:

@@ -1,6 +1,7 @@
-""""
-Write two functions that process a huge list of data: one using a simple linear loop and another with quadratic nested loops. 
-Use the native time library to time them and count the exact operations in the console, demonstrating physical hardware degradation."
+"""" Write two functions that process a huge list of data: one using a simple linear loop and another with 
+quadratic nested loops. 
+Use the native time library to time them and count the exact operations in the console, demonstrating physical
+hardware degradation."
 """
 import random
 import time
@@ -64,8 +65,7 @@ Report Completed.
 
 run_hardware_benchmark()
     
-"""
-Output:
+""" Output:
 ___Report___
 --- Linear Scan O(n) ---
 Sample size: 15000 frequencies
@@ -78,3 +78,5 @@ Total operations executed: 225000000
 Physical execution time: 68.086641 seconds
 Report Completed.
 """
+
+# docs: add PEP 257 docstrings from week3 to week11 functions

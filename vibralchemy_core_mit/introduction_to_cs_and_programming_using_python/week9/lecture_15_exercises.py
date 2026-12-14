@@ -35,8 +35,7 @@ def mult_recur(a,b):
         return a + mult_recur(a,b-1)
 
 mult_recur(3,4)
-"""
-Output:
+""" Output:
 Call #1 (a=3, b=4)
 Call #2 (a=3, b=3)
 Call #3 (a=3, b=2)

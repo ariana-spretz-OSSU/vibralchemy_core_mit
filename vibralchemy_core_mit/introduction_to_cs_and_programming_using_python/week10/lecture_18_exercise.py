@@ -21,18 +21,22 @@ my_circle = Circle(center, 'two')  # Output: raises ValueError
 ########### YOU TRY IT ##################
 # Implement the missing get_inverse and invert methods below
 class SimpleFraction(object):
-    """ A number represented as a fraction """
+    """ A number represented as a fraction 
+    """
     def __init__(self, num, denom):
-        """ num and denom are integers """
+        """ num and denom are integers 
+        """
         self.num = num
         self.denom = denom
     def get_inverse(self):
-        """ Returns a float representing 1/self """
+        """ Returns a float representing 1/self 
+        """
         return 1 / (self.num/self.denom)
         
     def invert(self):
         """ Sets self's numerator to its denominator and vice versa.
-            Returns None. """
+            Returns None. 
+        """
         self.num = self.denom
         self.denom = self.num
         

@@ -7,12 +7,13 @@ def parse_gain_input():
     type anything: text ("high"), leave it blank, or enter weird symbols.
     The defense:
     When you try to convert that input to a floating-point number (`float(...)`), Python raises a `ValueError`
-    if it isn't a valid number. That's why this function wraps that reading and conversion inside a `try...except 
-    ValueError` block to catch the corrupted data without the program blowing up with a red screen.
+    if it isn't a valid number. That's why this function wraps that reading and conversion inside a 
+    `try...except ValueError` block to catch the corrupted data without the program blowing up with a red 
+    screen.
 
     Returns:
-        If the user enter a valid floating point returns that value to be used after that. Else raise a ValueError
-        and prints a message.
+        If the user enter a valid floating point returns that value to be used after that. Else raise a 
+        ValueError and prints a message.
     """
     gain_db = float(input('Please enter a gain value in decibels: '))
     if gain_db < -60:

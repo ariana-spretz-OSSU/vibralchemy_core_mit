@@ -1,6 +1,7 @@
 ################## You Try It ####################
 def all_digits(nums):
-    """ nums is a list of numbers """
+    """ nums is a list of numbers 
+    """
     digits = [0,1,2,3,4,5,6,7,8,9] # Θ(1)
     for i in nums: # Θ(n)
         isin = False # Θ(1)
@@ -16,7 +17,8 @@ def all_digits(nums):
 ######################################
 
 ################## You Try It ####################
-"""Asymptotic complexity of f? And if L1,L2,L3 are same length?"""
+""" Asymptotic complexity of f? And if L1,L2,L3 are same length?
+"""
 def f(L1, L2, L3):
     for e1 in L1: # Θ(n)
         for e2 in L2: # Θ(n)

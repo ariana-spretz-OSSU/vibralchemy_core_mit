@@ -5,8 +5,8 @@ then refactor the code using explicit cloning (`[:]` or `.copy()`) to ensure iso
 
 def simulate_aliasing_bug():
     """ The purpose of this function is simulate a bug trying to create a new list of frequencies but 
-    actually creating an alias only. After that mutates the list with a new frequency and prints both addresses
-    in memory.
+    actually creating an alias only. After that mutates the list with a new frequency and prints both 
+    addresses in memory.
     
     Returns:
         list and Id: Prints both lists and their physical addresses using id() to show in the terminal that 

@@ -22,7 +22,8 @@ def add_track_to_end(playlist, track):
 # print(playlist)
 
 def insert_priority_track(playlist, track):
-    """ Insert a priority track directly at the beginning (index 0), shifting all the others to the right on the Heap.
+    """ Insert a priority track directly at the beginning (index 0), shifting all the others to the right on 
+    the Heap.
     
     Args:
         playlist (list): The list to insert the track to.
@@ -69,7 +70,8 @@ def run_playback_simulation():
     Python mutates the slots in-place on the Heap without creating a new list each time. 
     
     Returns:
-        The original list and its Id in memory and then, the list updated and Id at each step of the playback queue.
+        The original list and its Id in memory and then, the list updated and Id at each step of the playback 
+        queue.
     """
     log_memory_state(playlist, 'initial_state')
     add_track_to_end(playlist, '480 Cognitive Clarity')

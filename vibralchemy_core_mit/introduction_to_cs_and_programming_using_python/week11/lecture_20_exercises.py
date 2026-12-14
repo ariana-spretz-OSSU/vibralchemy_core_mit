@@ -140,7 +140,8 @@ def total_elapsed_time(L):
         e1 and e2 are strings representing a date and time. e.g. '9/30/2021 1:35 PM'
         e2 occurs later in time than e1
     Consider the elapsed time for a tuple to be the difference between e2 and e1.
-    Returns the sum of all the elapsed times, in seconds, in L. """
+    Returns the sum of all the elapsed times, in seconds, in L. 
+    """
     total_seconds = 0
     for e1, e2 in L:
         start = parser.parse(e1)
@@ -165,8 +166,9 @@ print(total_elapsed_time(L))    # Output: 1020
 from math import sin, cos, sqrt, atan2, radians
 
 def gpsDistance(p1,p2):
-    """Given two points, represented as (lat,lon) tuples, return the
-    distance between them in kilometers"""
+    """ Given two points, represented as (lat,lon) tuples, return the
+    distance between them in kilometers
+    """
     R = 6373.0     # approximate radius of earth in km
 
     lat1 = radians(p1[0])

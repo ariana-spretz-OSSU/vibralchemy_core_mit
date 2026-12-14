@@ -1,5 +1,4 @@
-"""
-Install the `matplotlib` visualization library with `pip install matplotlib`. 
+""" Install the `matplotlib` visualization library with `pip install matplotlib`. 
 Write a test script that loads a file with a partial numerical audio dataset, 
 sorts it using manual logic, and invokes the plotting commands (`plt.plot()`, `plt.show()`) 
 to interactively render Asset Activity on your screen. Sync it with Git.

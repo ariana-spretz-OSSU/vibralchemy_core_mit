@@ -62,8 +62,10 @@ def modular_audio_metadata_engine(list, f):
     return filtered_db
 
 # Audit filtered_db list
-print(modular_audio_metadata_engine(decibels, is_unclipped)) # Output: [-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0]
-print(modular_audio_metadata_engine(decibels, is_suitable_for_deep_sleep)) # Output: [-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2, -28.9, -32.0, -40.0]
+print(modular_audio_metadata_engine(decibels, is_unclipped)) 
+# Output: [-6.0, -14.5, -24.0, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0]
+print(modular_audio_metadata_engine(decibels, is_suitable_for_deep_sleep)) 
+# Output: [-24.0, -36.0, -29.7, -30.4, -18.5, -22.0, -20.5, -26.2, -28.9, -32.0, -40.0]
 # Audit Original List has no changes.
 print(f'The original list you passed as an argument was neither altered nor destroyed by the engine. {decibels}') # Output: [-6.0, -14.5, -2.1, -24.0, -0.5, -36.0, -29.7, -10.6, -30.4, -18.5, -22.0, -15.3, -20.5, -10.0, -12.8, -26.2, -28.9, -32.0, -40.0, -1.1]
 # Audit scopes isolation and no memory leaks in global environment

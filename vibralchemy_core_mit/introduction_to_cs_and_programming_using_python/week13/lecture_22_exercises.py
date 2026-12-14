@@ -1,7 +1,8 @@
 ################ You Try It ########################
-"""What is the Theta complexity of this program? Careful to
+""" What is the Theta complexity of this program? Careful to
 describe in terms of input
-(hint: what matters with a list, size of elems of length?)"""
+(hint: what matters with a list, size of elems of length?)
+"""
 def f(L):
     Lnew = [] # Θ(1)
     for i in L: # Θ(n)
@@ -13,9 +14,11 @@ def f(L):
 
 
 ################## You Try It ####################
-"""What is the Theta complexity of this program?"""
+""" What is the Theta complexity of this program?
+"""
 def f(L, L1, L2):
-    """ L, L1, L2 are the same length """
+    """ L, L1, L2 are the same length 
+    """
     inL1 = False # Θ(1)
     for i in range(len(L)): # Θ(n)
         if L[i] == L1[i]: # Θ(1)

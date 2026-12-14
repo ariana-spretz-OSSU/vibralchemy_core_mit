@@ -8,9 +8,10 @@
 # Color 
 # Decide the type of each data attribute and document this
 class Vehicle(object):
-    """num_wheels is an int.
+    """ num_wheels is an int.
     num_occupants is an int-
-    vcolor is represented as a str"""
+    vcolor is represented as a str
+    """
     def __init__(self, number_of_wheels, number_of_occupants, color):
         self.number_of_wheels = number_of_wheels
         self.number_of_occupants = number_of_occupants

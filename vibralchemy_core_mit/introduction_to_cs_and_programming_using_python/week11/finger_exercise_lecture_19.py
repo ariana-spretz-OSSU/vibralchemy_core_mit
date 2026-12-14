@@ -1,4 +1,4 @@
-"""In this problem, you will implement two classes according to the specification below: one Container class and
+""" In this problem, you will implement two classes according to the specification below: one Container class and
 one Stack class (a subclass of Container).
 Our Container class will initialize an empty list. The two methods we will have are to calculate the size of the
 list and to add an element. The second method will be inherited by the subclass. We now want to create a

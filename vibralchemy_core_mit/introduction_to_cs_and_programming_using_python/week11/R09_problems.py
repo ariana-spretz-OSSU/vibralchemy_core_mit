@@ -4,16 +4,18 @@ from dateutil import parser
 # EXAMPLE: Workout class
 # =============================================================================
 class Workout(object):
-    """A class to keep track of workouts"""
+    """ A class to keep track of workouts
+    """
 
     # Class variable to compute calories burned from workout time
     cal_per_hr = 200
     
     def __init__(self, start, end, calories=None):
-        """Creates a workout class;  start and end are strings representing
+        """ Creates a workout class;  start and end are strings representing
         the start and end time (e.g., "1/1/2021 1:23 PM");  
         calories is an optional float specifying the calories burned 
-        in the workout"""
+        in the workout
+        """
         # note use of dateutil.parser to convert strings to datetime objects
         self.start = parser.parse(start)  
         self.end = parser.parse(end)
@@ -22,7 +24,8 @@ class Workout(object):
         self.calories = calories
 
     def get_calories(self):
-        """Return the total calories burned in the workout"""
+        """ Return the total calories burned in the workout
+        """
         if (self.calories == None):
             # calc the calories based on the length of the workout and cal_per_hr
             return Workout.cal_per_hr * (self.end - self.start).total_seconds() / 3600.0
@@ -30,27 +33,33 @@ class Workout(object):
             return self.calories
 
     def get_duration(self):
-        """Return the duration of the workout, as a datetime.interval object"""
+        """ Return the duration of the workout, as a datetime.interval object
+        """
         return self.end-self.start
 
     def get_start(self):
-        """Return the start time of the workout, as a datetime.datetime object"""
+        """ Return the start time of the workout, as a datetime.datetime object
+        """
         return self.start
 
     def set_calories(self, calories):
-        """Set the calories of the workout to calories"""
+        """ Set the calories of the workout to calories
+        """
         self.calories = calories
 
     def set_start(self, start):
-        """Set the start time of the workout to the supplied start string"""
+        """ Set the start time of the workout to the supplied start string
+        """
         self.start = parser.parse(start)
 
     def get_type(self):
-        """Return the type of the workout as a string"""
+        """ Return the type of the workout as a string
+        """
         return self.type
 
     def __eq__(self, other):
-        """Returns true if this workout is equal to another workout, false o.w."""
+        """ Returns true if this workout is equal to another workout, false o.w.
+        """
         # the \ breaks up the line
         return type(self) == type(other) and \
                 self.start == other.start and \
@@ -59,7 +68,8 @@ class Workout(object):
                 self.get_calories() == other.get_calories()
 
     def __str__(self):
-        """Return a text-based graphical depiction of the workout"""
+        """ Return a text-based graphical depiction of the workout
+        """
         width = 16
         retstr =  f"|{'–'*width}|\n"
         retstr += f"|{' ' *width}|\n"
@@ -81,13 +91,14 @@ class Workout(object):
 # EXAMPLE: Subclass of workout to represent a swimming workout
 # =============================================================================
 class SwimWorkout(Workout):
-    """Subclass of workout to representing swimming"""
+    """ Subclass of workout to representing swimming
+    """
     
     # redefine class variable cal_per_hr
     cal_per_hr = 400
     
     def __init__(self, start, end, pace=2, calories=None):
-        """Create a new instance of a swimming workout, where start and
+        """ Create a new instance of a swimming workout, where start and
         end are strings representing the start and end time of the workout,
         and pace is the pace of the workout in min/100yd, and calories
         is an optional parameter specifying the calories burned in the workout
@@ -99,23 +110,27 @@ class SwimWorkout(Workout):
         self.numlaps = 0  
     
     def count_lap(self):
-        """Increment the number of laps by 1"""
+        """Increment the number of laps by 1
+        """
         self.numlaps += 1
 
     def get_average_laptime(self):
-        """Return the average laptime for the workout in seconds"""
+        """ Return the average laptime for the workout in seconds
+        """
         if self.numlaps == 0:
             return None
         else:
             return self.get_duration().total_seconds() / self.numlaps
         
     def get_pace(self):
-        """Return the pace of the workout"""
+        """ Return the pace of the workout
+        """
         return self.pace
     
     def get_calories(self):
-        """Return the total calories burned in the swim workout
-           using the SwimWorkout cal_per_hr class variable"""
+        """ Return the total calories burned in the swim workout
+           using the SwimWorkout cal_per_hr class variable
+           """
         if (self.calories == None):
             # calc the calories based on the length of the workout and cal_per_hr
             return SwimWorkout.cal_per_hr * (self.end - self.start).total_seconds() / 3600.0
@@ -141,7 +156,8 @@ class SwimWorkout(Workout):
         return retstr
     
     def end_swim_workout(self):
-        """Prints Workout Complete and the Workout summary"""
+        """ Prints Workout Complete and the Workout summary
+        """
         print("Workout Complete")
         print(self.__str__())
 
@@ -175,8 +191,8 @@ print("Average with 3 laps:", test_swim.get_average_laptime()) # Output: Average
 print("Summary with print(test_swim):") 
 print(test_swim)
 
-"""
-Output: Summary with print(test_swim):
+""" Output: 
+Summary with print(test_swim):
 |––––––––––––––––|
 |                |
 | 🏊‍             |
@@ -191,8 +207,8 @@ Output: Summary with print(test_swim):
 print("Calling end_swim_workout():")
 test_swim.end_swim_workout() 
 
-"""
-Output: Calling end_swim_workout():
+""" Output: 
+Calling end_swim_workout():
 Calling end_swim_workout():
 Workout Complete
 |––––––––––––––––|
@@ -226,7 +242,7 @@ print("Average laptime for test_swim2:", test_swim2.get_average_laptime()) # Out
 print("Summary for test_swim2:") 
 print(test_swim2)
 
-"""
+""" Output:
 Summary for test_swim2:
 |––––––––––––––––|
 |                |

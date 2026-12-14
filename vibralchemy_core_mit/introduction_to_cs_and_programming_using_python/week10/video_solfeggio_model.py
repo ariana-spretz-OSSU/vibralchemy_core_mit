@@ -1,21 +1,32 @@
-"""
-Write a master class called VideoSolfeggio. 
+""" Write a master class called VideoSolfeggio. 
 Initialize private attributes to protect __frequency and __duration. 
-Program public methods (getters/setters) to ensure that no one can inject invalid data into the mixing hardware.
+Program public methods (getters/setters) to ensure that no one can inject invalid data into the mixing 
+hardware.
 """
 class VideoSolfeggio(object):
+    """ A designed class to save information about a video.
+    """
     def __init__(self, title, frequency, duration):
+        """ Initialize self with title, frequency and duration.
+        """
         self.__frequency = frequency
         self.__duration = duration
         self.title = title
         
     def get_frequency(self):
+        """ Returns the frequency of self.
+        """
         return self.__frequency
         
     def get_duration(self):
+        """ Returns the duration of self.
+        """
         return self.__duration
         
     def set_frequency(self, new_frequency):
+        """ new_frequency (float) is the new frequency to set. 
+        Changes the frequency of self if it's between 0 and 20000 hz. Otherwise returns a ValueError.
+        """
         if new_frequency <= 0:
             raise ValueError('The frequency is out of range.')
         elif new_frequency > 20000:
@@ -25,6 +36,9 @@ class VideoSolfeggio(object):
             return self.__frequency
             
     def set_duration(self, new_duration):
+        """ new_duration (float) is the new duration to set. 
+        Changes the duration of self if it's greater than 0. Otherwise returns a ValueError.
+        """
         if new_duration < 0:
             raise ValueError('The duration is out of range.')
         else:
@@ -32,6 +46,8 @@ class VideoSolfeggio(object):
             return self.__duration
             
     def __str__(self):
+        """ A VideoSolfeggio's string representation.
+        """
         return (
             f"Title: {self.title}\n"
             f"Frequency: {self.__frequency}\n"
@@ -40,20 +56,33 @@ class VideoSolfeggio(object):
 
 
 def run_oop_simulation():
+    """ Instantiates a valid VideoSolfeggio object (e.g., "Miracle Tone", 528, 60) and prints it using __str__.
+    Modifies its frequency validly using the setter (set_frequency(432)) and verifies the change with the 
+    getter.
+    Attempts to inject corrupted data through the setter (e.g., set_frequency(-100)) inside a try / except 
+    ValueError block to demonstrate in the console that the object rejects invalid data without crashing.
+    
+    Returns:
+    A string representation of the object with the changes applied, or an error message, as applicable.
+    """
     Video_01 = VideoSolfeggio("Miracle Tone", 888, 60)
-    print(Video_01)
+    print(f"Original Video:\n{Video_01}")
     Video_01.set_frequency(528)
     Video_01.get_frequency()
-            
+    print("______________________________")
+    print(f"Video with new frequency:\n{Video_01}")
+    print("______________________________")
+
     try:
         Video_01.set_frequency(-444)
     except ValueError as err:
         print(f'Set frequency Error: {err}')
     finally:
-        print(Video_01)       
+        print(f"Actual Video:\n{Video_01}") 
+
 run_oop_simulation()
 
-"""
+""" Output:
 Title: Miracle Tone
 Frequency: 888
 Duration: 60
@@ -62,3 +91,4 @@ Frequency: 528
 Duration: 60
 Set frequency Error: The frequency is out of range.
 """
+

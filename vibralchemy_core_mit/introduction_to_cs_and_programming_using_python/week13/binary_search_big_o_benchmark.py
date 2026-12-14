@@ -1,5 +1,4 @@
-"""
-Write a script that empirically demonstrates Big O notation. 
+""" Write a script that empirically demonstrates Big O notation. 
 Design a pure binary search algorithm for frequencies and time how its execution time curve stays nearly flat 
 O(log n) on a list of 100,000 individual numbers.
 """
@@ -49,8 +48,7 @@ Time: {elapsed_time:.6f} seconds
 
 run_big_o_experiment()
 
-"""
-Output:
+""" Output:
                 ------------------
 ----------------------Report----------------------
 

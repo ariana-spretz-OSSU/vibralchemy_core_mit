@@ -1,5 +1,4 @@
-"""
-1) Question 1 of 3
+""" 1) Question 1 of 3
 Choose the worst case asymptotic order of growth (upper and lower bound) for the following function.
 Assume n = a.
 """
@@ -15,8 +14,7 @@ def running_product(a):
 
 # Θ(1) + Θ(n) * Θ(1) + Θ(1) + Θ(1) = Θ(n) 
 
-"""
-2) Question 2 of 3 Choose the worst case asymptotic order of growth (upper and lower bound) for the following function.
+""" 2) Question 2 of 3 Choose the worst case asymptotic order of growth (upper and lower bound) for the following function.
 Assume n = len(L).
 """
  
@@ -34,8 +32,7 @@ def tricky_f(L, L2):
 
 # Θ(1) + Θ(n) * Θ(n) + Θ(1) + Θ(1) + Θ(n) * Θ(n) + Θ(1) = Θ(n²)
 
-"""
-3) Question 3 of 3
+""" 3) Question 3 of 3
 Choose the worst case asymptotic order of growth (upper and lower bound) for the following function.
 """
 

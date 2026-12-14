@@ -23,7 +23,7 @@
 # l(n) = n! # Θ(n!)
 # k(n) = 2**n # Θ(2**n)
 
-"""
+""" Answers:
 g(n) = log(n**2) # Θ(log(n))
 h(n) = log2(n)  (i.e. read as log base 2 n) # Θ(log(n))
 f(n) = n**2 + 4n + 2 # Θ(n²)

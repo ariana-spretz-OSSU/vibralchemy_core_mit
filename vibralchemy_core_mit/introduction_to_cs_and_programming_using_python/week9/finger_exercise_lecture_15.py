@@ -1,9 +1,7 @@
-"""
-Implement the function that meets the specification below:
+""" Implement the function that meets the specification below:
 """
 def recur_power(base, exp):
-    """
-    base: int or float.
+    """ base: int or float.
     exp: int >= 0
     Returns base to the power of exp using recursion.
     Hint: Base case is when exp = 0. Otherwise, in the recursive
