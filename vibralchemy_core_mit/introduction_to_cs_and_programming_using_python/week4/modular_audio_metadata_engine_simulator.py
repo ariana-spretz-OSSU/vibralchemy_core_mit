@@ -53,7 +53,7 @@ def modular_audio_metadata_engine(list, f):
         f (callable): The filter function name.
 
     Returns:
-        list: The filtered list. 
+        list[float]: The filtered list of decibels. 
     """
     filtered_db = []
     for db in list:

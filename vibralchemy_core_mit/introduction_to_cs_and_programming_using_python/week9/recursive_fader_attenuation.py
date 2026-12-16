@@ -9,10 +9,11 @@ def calculate_attenuation_curve(current_db, step_db, min_db=-30.0):
     Args:
         current_db (float): Current decibel level.
         step_db (float): Decrease per step. 
-        min_db (float): Biological volume floor.
+        min_db (float): Biological volume floor by default.
 
     Returns:
-        Logs the live trace and halts at -30.0 dB.
+        float | None: Logs the live trace and halts at -30.0 dB or the message of stopping attenuation 
+        if applicable.
     """
     if current_db <= min_db:
         print("Target floor reached (-30.0 dB). Stopping attenuation.")
@@ -31,8 +32,8 @@ def validate_attenuation_params(current_db, step_db):
         step_db (float): Decrease per step. 
 
     Returns: 
-        str: If current decibel level or decrease per step is out of range it will return an error message in 
-        the console.
+        None: If current decibel level or decrease per step is out of range it will print an error message 
+        in the console.
     """
     assert current_db <= 0.0, "Hardware Protection Error: Initial volume cannot exceed 0.0 dB."
     assert step_db > 0.0, "Recursion Guard Error: Attenuation step_db must be strictly greater than 0 to prevent infinite recursion."
@@ -42,10 +43,10 @@ def run_attenuation_simulation(current_db, step_db, min_db=-30):
     Args:
         current_db (float): Current decibel level.
         step_db (float): Decrease per step. 
-        min_db (float): Biological volume floor.
+        min_db (float): Biological volume floor by default.
 
     Returns:
-        The attenuation curve of decibels or an error message in the console.
+        None: Prints the attenuation curve of decibels or an error message in the console.
     """
     validate_attenuation_params(current_db, step_db)
     calculate_attenuation_curve(current_db, step_db, min_db)

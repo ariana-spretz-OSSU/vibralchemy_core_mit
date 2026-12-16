@@ -58,7 +58,7 @@ def modular_audio_metadata_engine(decibels, f):
         f (callable): The filter function name.
 
     Returns:
-        list: The filtered list. 
+        list[float]: The filtered list of decibels. 
     """
     list_filtered = [db for db in decibels if f(db)]
     return list_filtered
@@ -76,8 +76,8 @@ def test_audio_filters():
     didn't break anything that was working.
 
     Returns:
-        Prints the result of applying the filters to mock lists of decibels, or the error that occurred, as 
-        appropriate.
+        None: Prints the result of applying the filters to mock lists of decibels, or the error that occurred, 
+        as appropriate.
     """
     mock_dbs = [-1.0, -2.0, -8.5, -15.0, -25.0, -29.5]
     loud_tracks = [-1.0, -1.5, -2.0, -2.8]
@@ -98,7 +98,7 @@ def run_audio_pipeline():
     Vibralchemy data and prints the clean report in the console.
 
     Returns:
-        list and str: Print all the results in the console.
+        None: Prints all the results of the previous functions in the console.
     """
     modular_audio_metadata_engine(decibels, is_unclipped)
     modular_audio_metadata_engine(decibels, is_suitable_for_deep_sleep)

@@ -14,12 +14,16 @@ class AudioClip(object):
         self.__base_gain_db = base_gain_db
     
     def get_name(self):
-        """ Returns the name of self.
+        """ Gets the name of self.
+        
+        Returns the name of self.
         """
         return self.__name
         
     def get_base_gain_db(self):
-        """ Returns the base gain db of self.
+        """ Gets the base gain db of self.
+        
+        Returns the base gain db of self.
         """
         return self.__base_gain_db
     
@@ -27,7 +31,7 @@ class AudioClip(object):
         """ The Base Polymorphic Method.
         
         Returns: 
-            The base gain intact.
+            float: The base gain intact.
         """
         return self.get_base_gain()
     
@@ -47,7 +51,8 @@ class SingingBowlClip(AudioClip):
             elapsed_minutes (int): The amount of elapsed time that the singing bowl is playing.
 
         Returns:
-            The gain that decreases proportionally to the elapsed minutes.
+            float | none: The gain that decreases proportionally to the elapsed minutes or raises 
+            a ValueError.
         """
         calc_gain = self.get_base_gain_db() - (self.__decay_rate * elapsed_minutes)
         if calc_gain <= -60:
@@ -76,7 +81,7 @@ def run_mixer_polymorphism():
     list, iterates over the list (simulating that 10 minutes have passed).
 
     Returns:
-        floats: The initial base gain and current gain of both objects in the console.
+        None: Print the initial base gain and current gain of both objects in the console.
     """
     bowl = SingingBowlClip('Bowl_528Hz', -6.0, 0.5)
     nature = NatureClip('Gentle_Rain', -12.0)

@@ -12,7 +12,7 @@ def load_audio_data(filepath):
         filepath (float): The content of the .csv file.
     
     Returns:
-        The unsorted list of floats.
+        list[float]: The unsorted list of floats.
     """
     with open(filepath, "r") as file:
         data = []
@@ -29,7 +29,7 @@ def manual_sort_ascending(data):
         data (float): The list of frequencies to be sorted.
 
     Returns:
-        The list sorted.
+        list[float]: The list sorted.
     """
     sorted_data = data[:]
     for i in range(len(sorted_data) - 1):
@@ -45,6 +45,9 @@ def render_activity_chart(sorted_data):
     
     Args:
         sorted_data (list): The list of values to be plotted.
+    
+    Returns: 
+        None: Saves the chart image to disk and displays the plot.
     """
     plt.plot(sorted_data, marker="o", color="purple")
     plt.title("Vibralchemy - Sorted Audio Asset Activity")
@@ -58,7 +61,7 @@ def run_visualizer_pipeline():
     """ Orchestrates the three previous functions and displays the plot.
 
     Returns:
-        Shows the plot on screen and saves the resulting image.
+        None: Shows the plot on screen and saves the resulting image.
     """
     filepath = "raw_audio_metrics.csv"
     loading = load_audio_data(filepath)
@@ -67,4 +70,3 @@ def run_visualizer_pipeline():
     return chart
 
 run_visualizer_pipeline()
-# docs: add PEP 257 docstrings from week12 to week15 functions

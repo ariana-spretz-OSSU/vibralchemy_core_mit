@@ -10,7 +10,7 @@ def generate_frequency_spectrum(sample_size):
     to crystalline treble).
 
     Returns:
-        list of floats: Random frequencies between 20.0 and 20000.0 sorted in ascending order.
+        list[float]: Random frequencies between 20.0 and 20000.0 sorted in ascending order.
     """
     random_freq = [random.uniform(20.0, 20000.0) for _ in range(sample_size)]
     sorted_frequencies = sorted(random_freq)
@@ -21,7 +21,7 @@ def binary_search_frequencies(sorted_frequencies, target):
     Divides the search range in half on each iteration and records how many
     steps (loop iterations) it takes to find the element or confirm its absence.
     Time complexity: O(log n) in the worst case, where n is the length of
-    ``sorted_frequencies``.
+    `sorted_frequencies`.
     Space complexity: O(1) auxiliary.
 
     Args:
@@ -30,10 +30,10 @@ def binary_search_frequencies(sorted_frequencies, target):
 
     Returns:
         tuple[int, int]: A tuple of index, steps where:
-            - ``index`` is the index of ``target`` if found, or ``-1`` if it is
+            - `index` is the index of `target` if found, or `-1` if it is
             not in the list.
-            - ``steps`` is the total number of iterations executed in the
-            ``while`` loop.
+            - `steps` is the total number of iterations executed in the
+            `while` loop.
     """
     low = 0
     high = len(sorted_frequencies) - 1
@@ -53,7 +53,7 @@ def run_big_o_experiment():
     """ Prints a report showing measurements across different frequency list sizes.
     
     Returns:
-        The report in the console.
+        None: Prints the report in the console.
     """
     print('------------------'.center(50, ' '))
     print('Report'.center(50, '-'))

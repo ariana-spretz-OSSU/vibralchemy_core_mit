@@ -23,7 +23,7 @@ def flatten_and_clean_tags(raw_seo_tags):
         raw_seo_tags (list of lists): Dirty raw seo tags lists nested in a list. 
         
     Returns:
-        list: A list with seo tags cleaned.
+        list[str]: A list with seo tags cleaned.
     """
     clean_tags = []
     
@@ -42,7 +42,7 @@ def run_seo_tag_cleaner():
     Calls the recursive engine and prints the before-and-after comparison to the console.
     
     Returns:
-        The original list of dirty tags and the list cleaned.
+        None: Prints a str with the original list of dirty tags and the list cleaned.
     """
     raw_seo_tags = [
     "  528Hz ",

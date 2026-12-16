@@ -9,7 +9,7 @@ def build_video_database():
     videos.
 
     Returns:
-        The master dictionary populated with Vibralchemy videos with nested dictionaries.
+        dict[str, VideoSolfeggio]: The master dictionary populated with Vibralchemy videos with nested dictionaries.
     """
     database = {
         "Video_01": {
@@ -85,7 +85,8 @@ def fetch_video_metadata(database, video_id):
         video_id (str): The string representing the video Id.
 
     Returns:
-        dictionary: the found record.
+        dict[str, VideoSolfeggio] | None: The found record or a message of KeyError in the console 
+        if applicable.
     """
     try:
         video_data = database[video_id] 
@@ -108,7 +109,7 @@ def run_database_lookup():
     the query, passes both to `fetch_video_metadata(...)`, and prints the final report in the console.
 
     Returns:
-        Prints the final report in the console.
+        None: Prints the final report in the console.
     """
     vibralchemy_db = build_video_database()
     video_id = prompt_video_id()

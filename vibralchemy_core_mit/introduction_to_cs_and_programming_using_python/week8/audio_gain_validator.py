@@ -12,7 +12,7 @@ def parse_gain_input():
     screen.
 
     Returns:
-        If the user enter a valid floating point returns that value to be used after that. Else raise a 
+        float | None: If the user enter a valid floating point returns that value to be used after that. Else raises a 
         ValueError and prints a message.
     """
     gain_db = float(input('Please enter a gain value in decibels: '))
@@ -28,7 +28,7 @@ def apply_gain_safely(gain_db):
         gain_db (float): gain level in decibels.
     
     Returns:
-        An informative message about the gain level in decibel.
+        str: An informative message about the gain level in decibel.
     """
     assert gain_db <= 0.0, 'Clipping Error: Gain cannot exceed 0.0 dB'
     return f'Gain safely set to {gain_db} dB.'
@@ -39,8 +39,8 @@ def run_gain_validator():
     the process in the `finally` block.
 
     Returns:
-        If the input is valid returns that input as a float. Otherwise, prints an error message in the console.
-"""
+        float | None: The validated input as a float, or None if invalid (prints an error message).
+    """
     try:
         gain_given = parse_gain_input()
         confirm_msg = apply_gain_safely(gain_given)

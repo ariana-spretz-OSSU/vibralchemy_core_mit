@@ -15,7 +15,7 @@ def add_track_to_end(playlist, track):
         track (str): The track to add to the end of the playlist.
     
     Returns:
-        The playlist with the track added to the end.
+        list[str]: The playlist with the track added to the end.
     """
     playlist.append(track)
     return playlist
@@ -30,7 +30,7 @@ def insert_priority_track(playlist, track):
         track (str): The track to insert at the beggining of the playlist.
     
     Returns:
-        The playlist with the track inserted at the beggining. 
+        list[str]: The playlist with the track inserted at the beggining. 
     """ 
     playlist.insert(0, track)
     return playlist
@@ -44,7 +44,7 @@ def remove_last_track(playlist):
         track (str): The track to remove at the end of the playlist.
     
     Returns:
-        The playlist with the track removed at the end.
+        list[str]: The playlist with the track removed at the end.
     """
     playlist.pop()
     return playlist
@@ -56,7 +56,7 @@ def log_memory_state(playlist, action_label):
         playlist (list): The list of tracks to audit.
         action_label (str): Action tag indicating the operation executed on the list.
     Returns:
-        Id (int): Representing the unique identification number in memory of the list.
+        None: An int representing the unique identification number in memory of the list.
 
     """
     if action_label == 'initial_state' or action_label == 'after_append_track_end' or action_label == 'after_priority_insert' or action_label == 'after_pop_track':
@@ -70,8 +70,8 @@ def run_playback_simulation():
     Python mutates the slots in-place on the Heap without creating a new list each time. 
     
     Returns:
-        The original list and its Id in memory and then, the list updated and Id at each step of the playback 
-        queue.
+        None: Prints the original list and its Id in memory and then, the list updated and Id at each step 
+        of the playback queue.
     """
     log_memory_state(playlist, 'initial_state')
     add_track_to_end(playlist, '480 Cognitive Clarity')

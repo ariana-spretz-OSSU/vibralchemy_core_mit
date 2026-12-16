@@ -12,7 +12,7 @@ def generate_frequency_spectrum():
     to crystalline treble).
 
     Returns:
-        list of floats: Random frequencies between 20.0 and 20000.0.
+        list[float]: Random frequencies between 20.0 and 20000.0.
     """
     return [random.uniform(20.0, 20000.0) for _ in range(sample_size)]
 
@@ -24,7 +24,7 @@ def process_linear_scan(generate_frequency_spectrum):
         generate_frecuency_spectrum (callable): The random list of frequencies.
 
     Returns:
-        The result and the total number of operations performed.
+        float and int: The result and the total number of operations performed.
     """
     operations = 0
     for freq in generate_frequency_spectrum:    
@@ -44,8 +44,8 @@ def process_quadratic_pairs(generate_frequency_spectrum):
     Args:
         generate_frecuency_spectrum (callable): The random list of frequencies.
 
-    ReturnS:
-        The result and the total number of operations performed.
+    Returns:
+        float and int: The result and the total number of operations performed.
     """
     operations = 0
     for freq_a in generate_frequency_spectrum:
@@ -63,7 +63,7 @@ def run_hardware_benchmark():
     """ Orchestrator function that uses Python's built-in time module to time both engines with high precision.
     
     Returns:
-        str: Print a comparison in the console showing the resullts for both algorithms.
+        None: Print a comparison in the console showing the resullts for both algorithms.
     """
     spectrum = generate_frequency_spectrum()
 

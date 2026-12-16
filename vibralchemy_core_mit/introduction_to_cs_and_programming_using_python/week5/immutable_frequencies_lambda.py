@@ -20,16 +20,20 @@ def apply_frequency_factor(frequencies, factor):
     return applied_factor
 
 def validate_tuple_immutability(frequencies, index, new_value):
-    """ An audit function that tries to modify a value in the original tuple inside a try/except, 
-    showing in the terminal that the system catches the TypeError without crashing.
-    
+    """Audit tuple immutability by attempting item assignment and catching TypeError.
+
+    Because tuples in Python are immutable, direct item assignment always fails
+    and never succeeds on a tuple. This function catches the resulting `TypeError`
+    so the audit flow continues cleanly and returns the security alert string.
+
     Args:
-        frequencies (tuple): The tuple to audit.
-        index (int): The index of the tuple where the value modification is attempted.
-        new_value (float): The value used to attempt to modify the tuple.
+        frequencies (tuple[float, ...]): Immutable tuple of frequencies to audit.
+        index (int): Index where item assignment is attempted.
+        new_value (float): Value used in the attempted element assignment.
 
     Returns:
-        Exception: A TypeError.
+        str: Security alert message confirming that the mutation attempt on the
+            tuple was blocked after catching `TypeError`.
     """
     try:
         frequencies[index] = (new_value)
@@ -38,18 +42,17 @@ def validate_tuple_immutability(frequencies, index, new_value):
         return ("Security Alert: Mutation attempt blocked. Base frequencies are immutable.")
 
 def run_solfeggio_audit(frequencies, factor, index, new_value):
-    """ Takes the constant, passes it to Function 1, prints the comparative results, 
-    and then passes it to Function 2 to run the stress test.
+    """Run frequency scaling and tuple immutability checks on a frequency tuple.
 
     Args:
-        frequencies (tuple): The tuple to audit.
-        factor (float): The multiplier factor.
-        index (int): The index of the tuple where the value modification is attempted.
-        new_value (float): The value used to attempt to modify the tuple.
+        frequencies (tuple[float, ...]): Tuple of base frequencies to audit.
+        factor (float): Multiplier factor applied to each frequency.
+        index (int): Tuple index where a mutation is attempted.
+        new_value (float): Value used in the attempted tuple modification.
 
     Returns:
-        Tuple: A new tuple with the scaled frequencies and a report status of TypeError.
-
+        tuple[tuple[float, ...], str]: A pair containing the scaled frequencies tuple and a status/report 
+        string from the immutability check.
     """
     scaled_frequencies = apply_frequency_factor(frequencies, factor)
     audit_status = validate_tuple_immutability(frequencies, index, new_value)

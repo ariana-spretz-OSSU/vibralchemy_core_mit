@@ -9,7 +9,7 @@ def simulate_aliasing_bug():
     addresses in memory.
     
     Returns:
-        list and Id: Prints both lists and their physical addresses using id() to show in the terminal that 
+        None: Prints both lists and their physical addresses using id() to show in the terminal that 
         both variables have the exact same pointer in memory and that the old list was corrupted.    
     """
     old_frequencies = [528.0, 432.0, 963.0, 396.0, 639.0, 417.0, 741.0, 852.0, 888.0, 174.0]
@@ -27,7 +27,7 @@ def simulate_safe_cloning():
     method. It mutates the same element again in the new list.
     
     Returns:
-        list and Id: Prints both lists and their physical addresses using id() to show in the terminal that 
+        None: Prints both lists and their physical addresses using id() to show in the terminal that 
         the id() numbers are completely different, that the new list has the change applied, and that the old
         list survived 100% intact and protected in its own memory slot.
     """
@@ -45,7 +45,7 @@ def run_memory_audit():
     """ Call and prints in the console the results of the two previous functions.
     
     Returns:
-        list and Id: Previous functions results in the console.
+        None: Prints results of previous functions in the console.
     """
     simulate_aliasing_bug()
     simulate_safe_cloning()

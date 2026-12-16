@@ -4,6 +4,9 @@ Encapsulate the logic into small functions between 0.0 and 1.0.
 
 def fader_input():
     """ Prompt the user for a fader value and return it as a float.
+        
+        Returns:
+            float: The fader value.
     """
     fader = float(input("Enter a fader value between 0.0 and 1.0: "))
     return fader
@@ -56,10 +59,8 @@ def bisection_search_fader(is_close_fn, mid_point_fn, fader, epsilon):
         approximated value and fader.
 
     Returns:
-        float: The approximated fader value within epsilon of the target.
-
-    Raises:
-        ValueError: If fader is outside the [0.0, 1.0] search range.
+        float: The approximated fader value within epsilon of the target. Raises ValueError: If fader 
+        is outside the [0.0, 1.0] search range.
     """
     if not (0.0 <= fader <= 1.0):
         raise ValueError("Fader value must be between 0.0 and 1.0.")

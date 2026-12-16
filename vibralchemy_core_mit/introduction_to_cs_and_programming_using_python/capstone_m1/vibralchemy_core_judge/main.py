@@ -3,6 +3,16 @@ from audio_processor import calculate_hourly_step, generate_attenuation_curve
 from visualizer import render_attenuation_telemetry
 
 def run_vibralchemy_core_judge():
+    """ Orchestrate the interactive video audit and attenuation telemetry workflow.
+    Loads the frequency catalog from CSV, prompts the user for a valid video ID,
+    prints the video's technical summary, computes its decibel attenuation curve,
+    and renders/exports the telemetry chart. Handles runtime errors gracefully and
+    always prints a session-closed message on exit.
+
+    Returns:
+        None: Prints the video's technical summary or a runtime error message if applicable. And always prints
+        a session-closed message on exit.
+    """
     try:
         catalog = load_video_catalog("frequencies_chart.csv")
 
@@ -30,7 +40,4 @@ def run_vibralchemy_core_judge():
 if __name__ == "__main__":
     run_vibralchemy_core_judge()
 
-"""• git add .
-• git commit -m "docs: add master README and telemetry chart for v1.0"
-• git tag -a v1.0 -m "Hito 1: 26 Lectures of MIT Core Completed"
-• git push origin main && git push origin v1.0"""
+
